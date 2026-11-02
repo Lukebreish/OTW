@@ -15,6 +15,7 @@ export const ENTITY_OF = {
   'artist-services': 'academy',
   client: 'main', // personal client link, not in NAV
   'add-dj': 'academy', // private DJ link, not in NAV
+  'edit-dj': 'academy', // private per-DJ edit link, not in NAV
   records: 'records',
   ops: 'main', // internal, not in NAV
 };
@@ -37,6 +38,7 @@ export function resolveRoute(hash) {
   const key = (hash || '').replace('#', '') || 'home';
   if (key.startsWith('client/')) return 'client';
   if (key.startsWith('add-dj/')) return 'add-dj';
+  if (key.startsWith('edit-dj/')) return 'edit-dj';
   const resolved = ALIASES[key] || key;
   return ENTITY_OF[resolved] ? resolved : 'home';
 }

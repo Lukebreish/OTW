@@ -15,6 +15,8 @@ export default function OpsProfiles() {
   const [openId, setOpenId] = useState(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [editLinks, setEditLinks] = useState([]);
+  const [copied, setCopied] = useState('');
 
   const load = async () => {
     const { data, error: err } = await supabase.from('dj_applications').select('*').order('created_at', { ascending: false });
@@ -22,6 +24,15 @@ export default function OpsProfiles() {
     else setRows(data);
   };
   useEffect(() => { load(); }, []);
+  useEffect(() => {
+    supabase.from('dj_edit_links').select('token, active, djs(name, sort_order)').then(({ data }) => {
+      setEditLinks((data || []).filter((r) => r.djs).sort((a, b) => a.djs.sort_order - b.djs.sort_order || a.djs.name.localeCompare(b.djs.name)));
+    });
+  }, []);
+  const copyEditLink = async (r) => {
+    const url = `${window.location.origin}/#edit-dj/${r.token}`;
+    try { await navigator.clipboard.writeText(url); setCopied(r.token); setTimeout(() => setCopied(''), 2000); } catch { window.prompt('Copy this link', url); }
+  };
 
   const counts = useMemo(() => Object.fromEntries(FILTERS.map(([k]) => [k, (rows || []).filter((r) => r.status === k).length])), [rows]);
   const visible = (rows || []).filter((r) => r.status === filter);
@@ -122,6 +133,21 @@ export default function OpsProfiles() {
               </button>
             ))}
           </div>
+        )}
+
+        {editLinks.length > 0 && (
+          <>
+            <h2 style={{ marginTop: 'var(--space-9)' }}>Artist edit links</h2>
+            <p className="lead">One private link per artist, to add their Instagram, mixes and bio. Send each artist their own.</p>
+            <div className="ops-list">
+              {editLinks.map((r) => (
+                <div key={r.token} className="ops-row">
+                  <span className="ops-row-main"><span className="label ops-row-name">{r.djs.name}</span></span>
+                  <button type="button" className="btn btn-ghost" onClick={() => copyEditLink(r)}>{copied === r.token ? 'Copied' : 'Copy link'}</button>
+                </div>
+              ))}
+            </div>
+          </>
         )}
       </div>
     </section>

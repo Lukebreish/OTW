@@ -18,6 +18,7 @@ import Ops from './pages/Ops.jsx';
 import ArtistServices from './pages/ArtistServices.jsx';
 import ClientPage from './pages/ClientPage.jsx';
 import AddDj from './pages/AddDj.jsx';
+import EditDj from './pages/EditDj.jsx';
 import { useLang } from './lib/i18n.jsx';
 
 function useOtwData() {
@@ -83,11 +84,11 @@ export default function App() {
   const [quotePrefill, setQuotePrefill] = useState(null);
   const data = useOtwData();
   const entity = ENTITY_OF[route] || 'main';
-  const standalone = route === 'ops' || route === 'client' || route === 'add-dj';
+  const standalone = route === 'ops' || route === 'client' || route === 'add-dj' || route === 'edit-dj';
 
   useEffect(() => {
     // Private links keep their token in the hash, so leave them alone.
-    if (route !== 'client' && route !== 'add-dj') window.location.hash = route;
+    if (route !== 'client' && route !== 'add-dj' && route !== 'edit-dj') window.location.hash = route;
   }, [route]);
 
   useEffect(() => {
@@ -115,6 +116,7 @@ export default function App() {
         {route === 'ops' && <Ops />}
         {route === 'client' && <ClientPage />}
         {route === 'add-dj' && <AddDj />}
+        {route === 'edit-dj' && <EditDj />}
 
         {!standalone && data.status === 'loading' && <div className="wrap status-page label">Loading</div>}
 
