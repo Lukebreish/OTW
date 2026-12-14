@@ -149,14 +149,14 @@
 
   <section id="tickets">
     <h2>TICKETS</h2>
-    <p class="body">Fifty spots. Pay by Wish Money or cash, then confirm on WhatsApp.</p>
+    <p class="body">Fifty spots. Pay by Whish Money or cash, then confirm on WhatsApp.</p>
     <div class="tiers" id="tiers"></div>
   </section>
 
   <section>
     <h2>HOW IT WORKS</h2>
     <ol class="steps">
-      <li>Pick a ticket and send the amount by Wish Money.</li>
+      <li>Pick a ticket and send the amount by Whish Money.</li>
       <li>Send us the screenshot on WhatsApp with the name(s) on the ticket(s).</li>
       <li>You're on the list. The location pin comes on the day.</li>
     </ol>
@@ -186,7 +186,7 @@
 
       <div class="wish">
         <div>
-          <div class="label muted" style="font-size:10px">Send via Wish Money to</div>
+          <div class="label muted" style="font-size:10px">Send via Whish Money to</div>
           <strong id="wishNumber"></strong>
           <div class="hint" id="wishName" style="margin-top:2px"></div>
         </div>
@@ -203,10 +203,10 @@
       </div>
 
       <div class="actions">
-        <a class="btn ghost" id="wishLink" target="_blank" rel="noopener" style="display:none">Open Wish Money</a>
+        <a class="btn ghost" id="wishLink" target="_blank" rel="noopener" style="display:none">Open Whish Money</a>
         <a class="btn" id="waBtn" target="_blank" rel="noopener">I've paid · Send on WhatsApp</a>
       </div>
-      <p class="hint">Attach the Wish screenshot in the chat. We reply to confirm your spot.</p>
+      <p class="hint">Attach the Whish screenshot in the chat. We reply to confirm your spot.</p>
     </div>
   </div>
 </div>
@@ -214,7 +214,7 @@
 <script>
 /* ===== Edit here ===== */
 const CONFIG = {
-  // Wish Money account that receives payments
+  // Whish Money account that receives payments
   wishNumber: "+961 71 259 836",
   wishName:   "",                      // optional: account holder name
   // Optional Wish payment links per tier; leave "" to hide the button
@@ -284,7 +284,7 @@ function updateWa(){
   if (!current) return;
   const c = CONFIG.contacts[$("#pocSelect").value || 0];
   const names = [...document.querySelectorAll("#names input")].map(i => i.value.trim()).filter(Boolean);
-  const text = `Hi ${c.name}, I've paid for Altitude (25.12) via Wish Money.\n` +
+  const text = `Hi ${c.name}, I've paid for Altitude (25.12) via Whish Money.\n` +
     `Ticket: ${current.name} – $${current.price}\n` +
     `Name${current.people > 1 ? "s" : ""}: ${names.length ? names.join(", ") : "…"}\n` +
     `Screenshot attached.`;
