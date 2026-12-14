@@ -8,6 +8,11 @@
 <meta name="description" content="Off The World × Atmos. 25.12.2026, a villa in the mountains.">
 <meta property="og:title" content="001 — Altitude · Off The World × Atmos">
 <meta property="og:description" content="25.12.2026 · Deep, tech, afro house · A villa in the Chouf, Lebanon.">
+<meta property="og:image" content="https://offtheworld.be/events/altitude/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,6 +73,9 @@
   .poc small{display:block;margin-top:6px;letter-spacing:.08em;font-size:10.5px;opacity:.8;text-transform:none}
   p.body{color:var(--ink);font-size:13px;margin-top:12px}
 
+  .cal{margin-top:18px}
+  .spots{margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--red-dim);border-bottom:1px solid var(--red-dim);padding:10px 0}
+  .spots b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.02em}
   .fine{margin-top:44px;border:1px solid var(--red-dim);padding:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.9}
   footer{margin-top:30px;text-align:center;font-size:10.5px;letter-spacing:.3em;color:var(--red-dim)}
 
@@ -145,18 +153,21 @@
     <dt>Where</dt><dd>Villa in the Chouf · Pin on the day</dd>
     <dt>Dress</dt><dd>Red &amp; black · Warm for the roof</dd>
     <dt>Bar</dt><dd>Open bar, included</dd>
+    <dt>Getting there</dt><dd>Mountain roads · Carpool recommended</dd>
   </dl>
+  <a class="btn ghost cal" href="altitude.ics" download="Altitude-25-Dec.ics">Add to calendar</a>
 
   <section id="tickets">
     <h2>TICKETS</h2>
-    <p class="body">Fifty spots. Pay by Whish Money or cash, then confirm on WhatsApp.</p>
+    <p class="body">Pay by Whish Money or cash, then confirm on WhatsApp.</p>
+    <div class="spots"><span class="label">Spots left</span><b id="spotsLeft">50 / 50</b></div>
     <div class="tiers" id="tiers"></div>
   </section>
 
   <section>
     <h2>HOW IT WORKS</h2>
     <ol class="steps">
-      <li>Pick a ticket and send the amount by Whish Money.</li>
+      <li>Pick a ticket and send the exact amount by Whish Money (the transfer fee is on you).</li>
       <li>Send us the screenshot on WhatsApp with the name(s) on the ticket(s).</li>
       <li>You're on the list. The location pin comes on the day.</li>
     </ol>
@@ -206,7 +217,7 @@
         <a class="btn ghost" id="wishLink" target="_blank" rel="noopener" style="display:none">Open Whish Money</a>
         <a class="btn" id="waBtn" target="_blank" rel="noopener">I've paid · Send on WhatsApp</a>
       </div>
-      <p class="hint">Attach the Whish screenshot in the chat. We reply to confirm your spot.</p>
+      <p class="hint">Send the exact amount and cover the Whish fee on your side. Attach the screenshot in the chat; we reply to confirm your spot.</p>
     </div>
   </div>
 </div>
@@ -222,6 +233,8 @@ const CONFIG = {
   // Early bird closes at this moment (Beirut time)
   earlyBirdEnds: "2026-12-18T23:59:00+02:00",
   earlyBirdSoldOut: false,             // flip to true once 15 are gone
+  spotsLeft: 50,                       // update as payments come in
+  capacity: 50,
   contacts: [
     { name: "Luke",   phone: "32479366426",  display: "+32 479 36 64 26" },
     { name: "Köalis", phone: "96171259836",  display: "+961 71 259 836" }
@@ -241,12 +254,13 @@ let current = null;
 function renderTiers(){
   const open = ebOpen();
   $("#tiers").innerHTML = TIERS.map(t => {
-    const closed = t.id === "early" && !open;
+    const soldOut = CONFIG.spotsLeft <= 0;
+    const closed = soldOut || (t.id === "early" && !open);
     return `<div class="tier ${closed ? "closed" : ""}">
       <div class="name">${t.name}${t.tag ? `<span class="tag">${t.tag}</span>` : ""}</div>
       <div class="price">$${t.price}</div>
-      <div class="note">${closed ? "Closed." : t.note}</div>
-      <button class="btn" data-tier="${t.id}" ${closed ? "disabled" : ""}>${closed ? "Closed" : "Get " + (t.people > 1 ? "group ticket" : "ticket")}</button>
+      <div class="note">${soldOut ? "Sold out." : closed ? "Closed." : t.note}</div>
+      <button class="btn" data-tier="${t.id}" ${closed ? "disabled" : ""}>${soldOut ? "Sold out" : closed ? "Closed" : "Get " + (t.people > 1 ? "group ticket" : "ticket")}</button>
     </div>`;
   }).join("");
 }
@@ -304,6 +318,7 @@ $("#copyBtn").addEventListener("click", async () => {
   setTimeout(() => $("#copyBtn").textContent = "Copy", 1600);
 });
 
+$("#spotsLeft").textContent = CONFIG.spotsLeft > 0 ? CONFIG.spotsLeft + " / " + CONFIG.capacity : "Sold out";
 renderTiers(); renderContacts();
 </script>
 </body>

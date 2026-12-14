@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Off The World//Altitude//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:altitude-001-20261225@offtheworld.be
+DTSTAMP:20261214T163000Z
+DTSTART:20261225T173000Z
+DTEND:20261226T010000Z
+SUMMARY:Altitude · Off The World × Atmos
+LOCATION:Villa in the Chouf\, Lebanon (pin on the day)
+DESCRIPTION:Köalis · Luke · Miamishigh. Deep\, tech\, afro house. Open bar. Dress red & black\, warm for the roof. https://offtheworld.be/events/altitude/
+END:VEVENT
+END:VCALENDAR
