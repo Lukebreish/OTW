@@ -147,7 +147,7 @@ input::placeholder, textarea::placeholder { color: rgba(255, 59, 47, 0.45); }
 <main>
   <div class="bar" aria-hidden="true"><i id="prog" style="width: 0px;"></i></div>
   <form id="f" novalidate="">
-    <div id="stage" aria-live="polite"><div class="fade"><h1>Didn’t get an invite?</h1><p>A few spots are still open for Altitude. Tell us who you are and what you’re into — we’ll see if you belong on the mountain.</p><p class="hint">About 2 minutes.</p></div></div>
+    <div id="stage" aria-live="polite"><div class="fade"><h1>Didn’t get an invite?</h1><p>A few spots are still open for Altitude. Tell us who you are and what you’re into — we’ll see if you belong on the mountain.</p><p class="hint">About 1 minute.</p></div></div>
     <div class="err" id="err" role="alert"></div>
     <div class="nav" id="nav">
       <button type="button" class="btn ghost" id="back">Back</button>
@@ -194,7 +194,7 @@ $("#mode").textContent=CONFIG.action?"":"Preview mode: answers aren’t sent any
 function intro(){
   i=-1; nav.hidden=false; back.hidden=true; next.textContent="Start"; next.classList.add("go");
   $("#prog").style.width="0";
-  stage.innerHTML=`<div class="fade"><h1>Didn’t get an invite?</h1><p>A few spots are still open for Altitude. Tell us who you are and what you’re into — we’ll see if you belong on the mountain.</p><p class="hint">About 2 minutes.</p></div>`;
+  stage.innerHTML=`<div class="fade"><h1>Didn’t get an invite?</h1><p>A few spots are still open for Altitude. Tell us who you are and what you’re into — we’ll see if you belong on the mountain.</p><p class="hint">About 1 minute.</p></div>`;
 }
 function render(){
   const vs=visible(), q=vs[i]; err.textContent="";
