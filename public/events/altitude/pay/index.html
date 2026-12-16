@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Confirm your seat · Altitude</title>
+<meta name="description" content="Off The World × Atmos. 25.12.2026, a villa in the mountains.">
+<meta property="og:title" content="001 — Altitude · Off The World × Atmos">
+<meta property="og:description" content="25.12.2026 · Deep, tech, minimal · By invitation only.">
+<meta property="og:image" content="https://offtheworld.be/events/altitude/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0b0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d0b0b; --red:#ff3d2e; --red-dim:#a3291f; --line:#4a1712; --ink:#f3e9e7;
+    --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace; --display:'Anton',Impact,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--red);font-family:var(--mono);font-size:14px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+  a{color:inherit}
+  .topo{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
+  .wrap{position:relative;z-index:1;max-width:620px;margin:0 auto;padding:28px 22px 60px}
+  .label{font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+  .bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .rule{border:0;border-top:1px solid var(--red-dim);margin:10px 0}
+  .muted{color:var(--red-dim)}
+
+  /* hero */
+  .scene{display:block;width:100%;height:auto;margin:26px 0 8px}
+  .hero{text-align:center;margin:8px 0 34px}
+  .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(68px,21vw,132px);line-height:.9;letter-spacing:.01em;color:var(--red)}
+  .hero .outline{font-family:var(--display);font-size:clamp(22px,6.5vw,34px);color:transparent;-webkit-text-stroke:1px var(--red);letter-spacing:.04em;margin-top:6px}
+  .hero p{margin-top:18px;letter-spacing:.32em;font-size:12px}
+
+  /* details */
+  dl{display:grid;grid-template-columns:auto 1fr;column-gap:18px;row-gap:14px;margin:24px 0 8px}
+  dt{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--red-dim);padding-top:2px}
+  dd{text-align:right;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+
+  section{margin-top:44px}
+  h2{font-family:var(--display);font-weight:400;font-size:30px;letter-spacing:.03em;line-height:1}
+
+  /* tickets */
+  .tiers{display:grid;gap:12px;margin-top:18px}
+  .tier{border:1px solid var(--red-dim);padding:16px 16px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;background:rgba(13,11,11,.75);transition:border-color .2s}
+  .tier:hover{border-color:var(--red)}
+  .tier .name{font-weight:600;letter-spacing:.18em;text-transform:uppercase;font-size:13px}
+  .tier .price{font-family:var(--display);font-size:34px;line-height:1;text-align:right}
+  .tier .note{grid-column:1/-1;color:var(--red-dim);font-size:12px;letter-spacing:.04em}
+  .tier .tag{display:inline-block;margin-left:8px;font-size:10px;letter-spacing:.2em;border:1px solid var(--red);padding:1px 6px;vertical-align:2px}
+  .tier button{grid-column:1/-1;margin-top:8px}
+  .tier.closed{opacity:.4}
+  .tier.closed button{pointer-events:none}
+
+  .btn{appearance:none;width:100%;border:1px solid var(--red);background:var(--red);color:var(--bg);font:600 12px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;padding:15px 14px;cursor:pointer;text-decoration:none;display:block;text-align:center}
+  .btn.ghost{background:transparent;color:var(--red)}
+  .btn:active{transform:translateY(1px)}
+
+  /* how / cash */
+  ol.steps{list-style:none;counter-reset:s;margin-top:16px;display:grid;gap:12px}
+  ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:10px;color:var(--ink);font-size:13px}
+  ol.steps li::before{content:"0" counter(s);color:var(--red);font-weight:600}
+  .poc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .poc a{padding:14px 10px}
+  .poc small{display:block;margin-top:6px;letter-spacing:.08em;font-size:10.5px;opacity:.8;text-transform:none}
+  p.body{color:var(--ink);font-size:13px;margin-top:12px}
+
+  .head{letter-spacing:.14em;font-size:10px;white-space:nowrap}
+  .cal{margin-top:18px}
+  .place{margin:30px 0 0;border:1px solid var(--red-dim)}
+  .place img{display:block;width:100%;height:auto}
+  .place figcaption{font-family:var(--display);font-size:22px;letter-spacing:.02em;padding:12px 14px;border-top:1px solid var(--red-dim)}
+  .apply{display:block;margin-top:14px;text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red-dim)}
+  .spots{margin-top:14px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--red-dim);border-bottom:1px solid var(--red-dim);padding:10px 0}
+  .spots b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.02em}
+  .fine{margin-top:44px;border:1px solid var(--red-dim);padding:16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.9}
+  footer{margin-top:30px;text-align:center;font-size:10.5px;letter-spacing:.3em;color:var(--red-dim)}
+
+  /* sheet */
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10;opacity:0;pointer-events:none;transition:opacity .2s}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:#120e0e;border-top:1px solid var(--red);max-height:92vh;overflow:auto;transform:translateY(100%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;padding:22px 22px calc(26px + env(safe-area-inset-bottom))}
+  .open .scrim{opacity:1;pointer-events:auto}
+  .open .sheet{transform:none;visibility:visible;transition:transform .25s ease}
+  .sheet-inner{max-width:560px;margin:0 auto}
+  .sheet .close{background:none;border:0;color:var(--red);font:600 12px var(--mono);letter-spacing:.2em;cursor:pointer;float:right}
+  .amount{font-family:var(--display);font-size:56px;line-height:1;margin:14px 0 4px}
+  .wish{margin-top:18px;border:1px dashed var(--red-dim);padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .wish strong{font-size:17px;letter-spacing:.08em;color:var(--ink)}
+  .copy{background:none;border:1px solid var(--red);color:var(--red);font:600 10.5px var(--mono);letter-spacing:.2em;padding:9px 10px;cursor:pointer;text-transform:uppercase;white-space:nowrap}
+  .field{margin-top:16px}
+  .field label{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--red-dim);margin-bottom:6px}
+  .field input,.field select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--red-dim);color:var(--ink);font:14px var(--mono);padding:8px 0;border-radius:0;outline:none}
+  .field input:focus,.field select:focus{border-color:var(--red)}
+  .field select option{background:#120e0e}
+  .names{display:grid;gap:10px}
+  .actions{display:grid;gap:10px;margin-top:22px}
+  .hint{font-size:11px;color:var(--red-dim);margin-top:10px;letter-spacing:.04em}
+  @media (min-width:560px){ .tiers{grid-template-columns:1fr 1fr} .tiers .tier:last-child{grid-column:1/-1} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<!-- contour lines -->
+<svg class="topo" viewBox="0 0 400 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <g fill="none" stroke="#3a120e" stroke-width="1">
+    <path d="M-20 520 C60 470 120 560 190 520 S320 430 420 500"/>
+    <path d="M-20 560 C70 515 130 600 200 560 S330 470 420 540"/>
+    <path d="M-20 610 C80 560 140 650 215 605 S340 520 420 590"/>
+    <path d="M-20 670 C90 620 160 700 230 660 S350 580 420 650"/>
+    <path d="M-20 740 C100 690 170 770 250 730 S360 660 420 720"/>
+    <path d="M-20 820 C110 770 190 840 270 800 S370 740 420 800"/>
+    <path d="M110 560 C130 530 175 535 185 565 S150 615 120 600 S95 580 110 560Z"/>
+    <path d="M300 300 C340 250 400 260 420 300"/>
+    <path d="M-20 340 C40 320 90 360 150 330"/>
+  </g>
+</svg>
+
+<main class="wrap">
+  <div class="bar label head"><span>Off The World × Atmos</span><span class="muted">Powered by JBL</span></div>
+  <hr class="rule">
+  <div class="bar label muted head"><span>Edition 001</span><span>50 seats · No door sales</span></div>
+
+  <!-- original line drawing: ridges and a small villa -->
+  <svg class="scene" viewBox="0 0 400 190" fill="none" stroke="#ff3d2e" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true">
+    <path d="M0 150 L60 112 L92 84 L118 108 L150 76 L200 22 L250 78 L282 56 L320 96 L352 80 L400 124" opacity=".85"/>
+    <path d="M200 22 L188 52 M200 22 L210 58 M92 84 L86 104 M282 56 L290 80" opacity=".6"/>
+    <path d="M0 170 C120 158 280 158 400 172" opacity=".7"/>
+    <g opacity=".95">
+      <path d="M170 160 V128 L188 112 L206 128 V160 Z"/>
+      <path d="M206 160 V122 L222 108 L238 122 V160"/>
+      <rect x="181" y="134" width="14" height="10"/>
+      <path d="M215 160 V146 a7 7 0 0 1 14 0 V160"/>
+      <rect x="214" y="126" width="16" height="9"/>
+      <path d="M160 160 H248"/>
+    </g>
+  </svg>
+
+  <div class="hero">
+    <p class="label">Christmas night, up high</p>
+    <h1>ALTITUDE</h1>
+    <div class="outline">BY INVITATION ONLY</div>
+  </div>
+
+  <div class="bar"><span class="label muted">Line up</span><span class="label">Köalis &nbsp; Luke &nbsp; Miamishigh</span></div>
+  <hr class="rule">
+  <dl>
+    <dt>When</dt><dd>25.12.2026 · 19:30 till late</dd>
+    <dt>Sound</dt><dd>Deep · Tech · Minimal</dd>
+    <dt>Where</dt><dd>Private villa in the Chouf · Location on the day</dd>
+    <dt>Dress</dt><dd>Red &amp; black · Warm for the roof</dd>
+    <dt>Bar</dt><dd>Open bar, included</dd>
+    <dt>Show</dt><dd>Audio visuals + club lights</dd>
+    <dt>Age</dt><dd>18+</dd>
+  </dl>
+  <figure class="place">
+    <img src="../villa.jpg" alt="The villa at night, lit up above the pines" loading="lazy" width="896" height="676">
+    <figcaption>A private villa, high in the mountains.</figcaption>
+  </figure>
+  <a class="btn ghost cal" href="../altitude.ics" download="Altitude-25-Dec.ics">Add to calendar</a>
+
+  <section id="tickets">
+    <h2>TICKETS</h2>
+    <p class="body">Got the invite? Confirm within 48 hours: pay by Whish Money or cash, then send it on WhatsApp.</p>
+    <div class="spots"><span class="label">Spots left</span><b id="spotsLeft">50 / 50</b></div>
+    <div class="tiers" id="tiers"></div>
+  </section>
+
+  <section>
+    <h2>HOW IT WORKS</h2>
+    <ol class="steps">
+      <li>Pick a ticket and send the exact amount by Whish Money (the transfer fee is on you).</li>
+      <li>Send us the screenshot on WhatsApp with the name(s) on the ticket(s).</li>
+      <li>You're on the list. The location drops on 25.12, doors at 19:30.</li>
+    </ol>
+    <a class="apply" href="../apply/">Didn't get an invite? Request one →</a>
+  </section>
+
+  <section>
+    <h2>PAYING CASH?</h2>
+    <p class="body">Message one of us and we'll sort a handover.</p>
+    <div class="poc" id="poc"></div>
+  </section>
+
+  <div class="fine">
+    18+ · 50 seats · Open bar · No door sales · Non-refundable · Names on the list, ID at the door
+  </div>
+  <footer>OFF THE WORLD · OFFTHEWORLD.BE</footer>
+</main>
+
+<!-- payment sheet -->
+<div id="checkout" aria-hidden="true">
+  <div class="scrim" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-inner">
+      <button class="close" data-close>CLOSE ✕</button>
+      <p class="label muted" id="sheetTitle">Ticket</p>
+      <div class="amount" id="sheetAmount">$0</div>
+      <p class="label" id="sheetSub"></p>
+
+      <div class="wish">
+        <div>
+          <div class="label muted" style="font-size:10px">Send via Whish Money to</div>
+          <strong id="wishNumber"></strong>
+          <div class="hint" id="wishName" style="margin-top:2px"></div>
+        </div>
+        <button class="copy" id="copyBtn">Copy</button>
+      </div>
+
+      <div class="field">
+        <label for="names">Name(s) for the list</label>
+        <div class="names" id="names"></div>
+      </div>
+      <div class="field">
+        <label for="pocSelect">Send confirmation to</label>
+        <select id="pocSelect"></select>
+      </div>
+
+      <div class="actions">
+        <a class="btn ghost" id="wishLink" target="_blank" rel="noopener" style="display:none">Open Whish Money</a>
+        <a class="btn" id="waBtn" target="_blank" rel="noopener">I've paid · Send on WhatsApp</a>
+      </div>
+      <p class="hint">Send the exact amount and cover the Whish fee on your side. Attach the screenshot in the chat; we reply to confirm your spot.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== Edit here ===== */
+const CONFIG = {
+  // Whish Money account that receives payments
+  wishNumber: "+961 71 259 836",
+  wishName:   "",                      // optional: account holder name
+  // Optional Wish payment links per tier; leave "" to hide the button
+  wishLinks: { early: "", regular: "", group: "" },
+  // Early bird closes at this moment (Beirut time)
+  earlyBirdEnds: "2026-12-18T23:59:00+02:00",
+  earlyBirdSoldOut: false,             // flip to true once 15 are gone
+  spotsLeft: 50,                       // update as payments come in
+  capacity: 50,
+  contacts: [
+    { name: "Luke",   phone: "32479366426",  display: "+32 479 36 64 26" },
+    { name: "Köalis", phone: "96171259836",  display: "+961 71 259 836" }
+  ]
+};
+const TIERS = [
+  { id:"early",   name:"Early bird", price:20, people:1, note:"First 15 tickets or until 18 Dec, whichever comes first." },
+  { id:"regular", name:"Regular",    price:25, people:1, note:"Open bar included." },
+  { id:"group",   name:"Group of 4", price:80, people:4, note:"Four tickets, $20 each. One payment, four names.", tag:"BEST VALUE" }
+];
+/* ===================== */
+
+const $ = s => document.querySelector(s);
+const ebOpen = () => !CONFIG.earlyBirdSoldOut && Date.now() < new Date(CONFIG.earlyBirdEnds).getTime();
+let current = null;
+
+function renderTiers(){
+  const open = ebOpen();
+  $("#tiers").innerHTML = TIERS.map(t => {
+    const soldOut = CONFIG.spotsLeft <= 0;
+    const closed = soldOut || (t.id === "early" && !open);
+    return `<div class="tier ${closed ? "closed" : ""}">
+      <div class="name">${t.name}${t.tag ? `<span class="tag">${t.tag}</span>` : ""}</div>
+      <div class="price">$${t.price}</div>
+      <div class="note">${soldOut ? "Sold out." : closed ? "Closed." : t.note}</div>
+      <button class="btn" data-tier="${t.id}" ${closed ? "disabled" : ""}>${soldOut ? "Sold out" : closed ? "Closed" : "Get " + (t.people > 1 ? "group ticket" : "ticket")}</button>
+    </div>`;
+  }).join("");
+}
+
+function renderContacts(){
+  $("#poc").innerHTML = CONFIG.contacts.map(c => {
+    const msg = encodeURIComponent("Hi " + c.name + ", I'd like to pay cash for Altitude (25.12). How many: ");
+    return `<a class="btn ghost" href="https://wa.me/${c.phone}?text=${msg}" target="_blank" rel="noopener">${c.name}<small>${c.display}</small></a>`;
+  }).join("");
+  $("#pocSelect").innerHTML = CONFIG.contacts.map((c,i) => `<option value="${i}">${c.name} · ${c.display}</option>`).join("");
+}
+
+function openSheet(id){
+  current = TIERS.find(t => t.id === id);
+  $("#sheetTitle").textContent = current.name;
+  $("#sheetAmount").textContent = "$" + current.price;
+  $("#sheetSub").textContent = current.people > 1 ? current.people + " tickets" : "1 ticket";
+  $("#wishNumber").textContent = CONFIG.wishNumber;
+  $("#wishName").textContent = CONFIG.wishName;
+  $("#names").innerHTML = Array.from({length:current.people}, (_,i) =>
+    `<input type="text" autocomplete="${i ? "off" : "name"}" placeholder="${current.people > 1 ? "Name " + (i+1) : "Full name"}">`).join("");
+  const link = CONFIG.wishLinks[current.id];
+  $("#wishLink").style.display = link ? "block" : "none";
+  if (link) $("#wishLink").href = link;
+  updateWa();
+  document.body.classList.add("open");
+  $("#checkout").classList.add("open");
+  $("#checkout").setAttribute("aria-hidden","false");
+}
+function closeSheet(){
+  $("#checkout").classList.remove("open");
+  $("#checkout").setAttribute("aria-hidden","true");
+}
+function updateWa(){
+  if (!current) return;
+  const c = CONFIG.contacts[$("#pocSelect").value || 0];
+  const names = [...document.querySelectorAll("#names input")].map(i => i.value.trim()).filter(Boolean);
+  const text = `Hi ${c.name}, I've paid for Altitude (25.12) via Whish Money.\n` +
+    `Ticket: ${current.name} – $${current.price}\n` +
+    `Name${current.people > 1 ? "s" : ""}: ${names.length ? names.join(", ") : "…"}\n` +
+    `Screenshot attached.`;
+  $("#waBtn").href = `https://wa.me/${c.phone}?text=${encodeURIComponent(text)}`;
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-tier]"); if (t) openSheet(t.dataset.tier);
+  if (e.target.closest("[data-close]")) closeSheet();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+document.addEventListener("input", e => { if (e.target.closest("#names")) updateWa(); });
+$("#pocSelect").addEventListener("change", updateWa);
+$("#copyBtn").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(CONFIG.wishNumber.replace(/\s/g,"")); $("#copyBtn").textContent = "Copied"; }
+  catch { $("#copyBtn").textContent = "Copy failed"; }
+  setTimeout(() => $("#copyBtn").textContent = "Copy", 1600);
+});
+
+$("#spotsLeft").textContent = CONFIG.spotsLeft > 0 ? CONFIG.spotsLeft + " / " + CONFIG.capacity : "Sold out";
+renderTiers(); renderContacts();
+</script>
+</body>
+</html>
