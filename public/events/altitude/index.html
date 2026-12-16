@@ -95,6 +95,24 @@
 
   footer{border-top:2px solid var(--red);padding:22px 0 130px;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.3em}
 
+
+  /* live block: countdown + seats */
+  .live{margin-top:34px;border:1px solid var(--dim);padding:16px 16px 14px;opacity:0;animation:fade 1s .4s forwards;background:rgba(12,10,10,.6)}
+  .live .top{display:flex;gap:10px;white-space:nowrap;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.24em;text-transform:uppercase}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px;animation:blink 1.4s infinite}
+  @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(240,74,56,.6)}50%{opacity:.35;box-shadow:0 0 0 6px rgba(240,74,56,0)}}
+  .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px;text-align:center}
+  .count b{display:block;font-weight:500;font-size:clamp(28px,9vw,44px);line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+  .count span{display:block;margin-top:6px;font-size:9px;letter-spacing:.3em;color:var(--dim)}
+  .tick{animation:tick .35s ease}
+  @keyframes tick{from{opacity:.35;transform:translateY(-3px)}to{opacity:1;transform:none}}
+  .seats{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .seats .n{font-size:22px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+  .seats .n i{font-style:normal;color:var(--dim);font-size:14px}
+  .meter{height:3px;background:var(--line);margin-top:10px;overflow:hidden}
+  .meter i{display:block;height:100%;width:0;background:var(--red);transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+  .seats a{font-size:10px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--red);padding-bottom:2px;white-space:nowrap}
+
   /* reveal on scroll */
   .rv{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
   .rv.in{opacity:1;transform:none}
@@ -131,6 +149,18 @@
   </header>
 
   <div class="wrap" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end">
+    <div class="live" aria-live="polite">
+      <div class="top"><span><span class="dot"></span>Invites open</span><span>Doors in</span></div>
+      <div class="count" id="count">
+        <div><b id="cd-d">--</b><span>DAYS</span></div>
+        <div><b id="cd-h">--</b><span>HRS</span></div>
+        <div><b id="cd-m">--</b><span>MIN</span></div>
+        <div><b id="cd-s">--</b><span>SEC</span></div>
+      </div>
+      <div class="seats"><span class="cap" style="font-size:10px;letter-spacing:.24em">Seats left</span><div class="n"><span id="seats-left">50</span><i> / 50</i></div></div>
+      <div class="meter"><i id="meter"></i></div>
+    </div>
+
     <!-- original line drawing: three peaks, a villa, stars -->
     <svg class="scene" viewBox="0 0 400 220" fill="none" stroke="#f04a38" stroke-linejoin="round" aria-hidden="true">
       <g>
@@ -217,6 +247,40 @@
   const cta = document.getElementById('cta');
   const show = () => cta.classList.toggle('on', scrollY > 40 || performance.now() > 4200);
   addEventListener('scroll', show, { passive: true }); setTimeout(show, 4300);
+
+  /* ===== Live block =====
+     SEATS_CSV: the "Seats" tab published to the web as CSV
+     (Sheets → File → Share → Publish to web → Seats → CSV). Leave "" to use SEATS_FALLBACK. */
+  const SEATS_CSV = "";
+  const SEATS_FALLBACK = 50, CAPACITY = 50;
+  const DOORS = new Date("2026-12-25T19:30:00+02:00").getTime();
+  const pad = n => String(n).padStart(2, "0");
+  const set = (id, v) => { const el = document.getElementById(id); if (el.textContent !== v) { el.textContent = v; el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); } };
+  function tickClock(){
+    let t = Math.max(0, DOORS - Date.now()) / 1000;
+    const d = Math.floor(t / 86400); t -= d * 86400;
+    const h = Math.floor(t / 3600); t -= h * 3600;
+    const m = Math.floor(t / 60); const s = Math.floor(t - m * 60);
+    set("cd-d", pad(d)); set("cd-h", pad(h)); set("cd-m", pad(m)); set("cd-s", pad(s));
+    if (DOORS <= Date.now()) document.querySelector(".live .top span").innerHTML = '<span class="dot"></span>Doors are open';
+  }
+  tickClock(); setInterval(tickClock, 1000);
+  function showSeats(n){
+    n = Math.max(0, Math.min(CAPACITY, n));
+    document.getElementById("seats-left").textContent = n;
+    document.getElementById("meter").style.width = ((CAPACITY - n) / CAPACITY * 100) + "%";
+    if (n === 0) { document.querySelector(".seats .n i").textContent = " / 50 · full"; }
+  }
+  async function loadSeats(){
+    if (!SEATS_CSV) return showSeats(SEATS_FALLBACK);
+    try {
+      const csv = await (await fetch(SEATS_CSV + (SEATS_CSV.includes("?") ? "&" : "?") + "t=" + Date.now())).text();
+      const row = csv.split(/\r?\n/).map(r => r.split(",")).find(r => /seats left/i.test(r[0]));
+      const n = row ? parseInt(row[1].replace(/\D/g, ""), 10) : NaN;
+      showSeats(isNaN(n) ? SEATS_FALLBACK : n);
+    } catch { showSeats(SEATS_FALLBACK); }
+  }
+  setTimeout(loadSeats, 600); setInterval(loadSeats, 60000);
 </script>
 </body>
 </html>
