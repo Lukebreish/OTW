@@ -494,6 +494,8 @@ export default {
 
   'event.soldout': 'Uitverkocht',
   'event.tickets': 'Tickets →',
+  'event.invite': 'Vraag een uitnodiging aan →',
+  'event.inviteonly': 'Op uitnodiging',
 
   'coming.register': 'Hou me op de hoogte',
 

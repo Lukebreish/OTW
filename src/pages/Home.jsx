@@ -127,10 +127,14 @@ export default function Home({ data, go, goToQuote }) {
                 <div className="label label-xs muted">{t('home.foot.nights')}</div>
                 <div className="label">
                   {nextNight
-                    ? `${formatEventDate(nextNight.starts_at, locale)} · ${[nextNight.venue, nextNight.city].filter(Boolean).join(', ')}`
+                    ? `${formatEventDate(nextNight.starts_at, locale, nextNight.timezone)} · ${[nextNight.venue, nextNight.city].filter(Boolean).join(', ')}`
                     : t('home.foot.nights.soon')}
                 </div>
-                <button className="btn btn-ghost btn-sm" onClick={() => go('events')}>{nextNight ? t('home.foot.nights.details') : t('home.foot.nights.all')}</button>
+                {nextNight?.invite_only && nextNight.ticket_url ? (
+                  <a className="btn btn-ghost btn-sm" href={nextNight.ticket_url}>{t('event.invite')}</a>
+                ) : (
+                  <button className="btn btn-ghost btn-sm" onClick={() => go('events')}>{nextNight ? t('home.foot.nights.details') : t('home.foot.nights.all')}</button>
+                )}
               </div>
               <div>
                 <div className="label label-xs muted">{t('home.foot.supply')}</div>

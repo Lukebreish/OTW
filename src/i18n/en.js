@@ -491,6 +491,8 @@ export default {
 
   'event.soldout': 'Sold out',
   'event.tickets': 'Tickets →',
+  'event.invite': 'Request an invite →',
+  'event.inviteonly': 'By invitation',
 
   'coming.register': 'Register interest',
 
