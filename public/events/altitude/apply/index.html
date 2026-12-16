@@ -147,7 +147,7 @@ input::placeholder, textarea::placeholder { color: rgba(255, 59, 47, 0.45); }
 <main>
   <div class="bar" aria-hidden="true"><i id="prog" style="width: 0px;"></i></div>
   <form id="f" novalidate="">
-    <div id="stage" aria-live="polite"><div class="fade"><h1>Didn’t get an invite?</h1><p>A few spots are still open for Altitude. Tell us who you are — whether you play, create, or just live for this music — and we’ll see if you belong on the mountain.</p><p class="hint">About 3 minutes.</p></div></div>
+    <div id="stage" aria-live="polite"><div class="fade"><h1>Didn’t get an invite?</h1><p>A few spots are still open for Altitude. Tell us who you are and what you’re into — we’ll see if you belong on the mountain.</p><p class="hint">About 2 minutes.</p></div></div>
     <div class="err" id="err" role="alert"></div>
     <div class="nav" id="nav">
       <button type="button" class="btn ghost" id="back">Back</button>
@@ -172,26 +172,19 @@ const Q=[
  {id:"name",sec:"About you",q:"What should we call you?",t:"text",ph:"Name or artist name",req:1},
  {id:"ig",sec:"About you",q:"Your Instagram?",t:"text",ph:"@yourhandle",req:1},
  {id:"age",sec:"About you",q:"How old are you?",t:"one",o:["Under 18","18–20","21–24","25–29","30+"],req:1},
- {id:"based",sec:"About you",q:"Where are you based?",t:"text",ph:"Town or area"},
+ {id:"phone",sec:"About you",q:"Your WhatsApp number?",t:"tel",ph:"+961 …",req:1,hint:"Invites go out on WhatsApp."},
  {id:"genres",sec:"Your sound",q:"What do you listen to?",t:"many",o:["Deep house","Tech house","Minimal","Afro house","Melodic techno","Techno","Something else"],req:1,hint:"Pick as many as you like."},
- {id:"artists",sec:"Your sound",q:"Three artists you’d travel to see.",t:"text",ph:"Artist, artist, artist"},
- {id:"track",sec:"Your sound",q:"One track we should play next time.",t:"text",ph:"Paste a link or type the name"},
+ {id:"track",sec:"Your sound",q:"One track we should play.",t:"text",ph:"Paste a link or type the name"},
  {id:"often",sec:"Your sound",q:"How often do you go out for this music?",t:"one",o:["Rarely","Once a month","Most weekends"]},
- {id:"clubs",sec:"Your sound",q:"Where do you usually go?",t:"text",ph:"Parties, clubs, crews"},
- {id:"create",sec:"What you bring",q:"Do you create anything?",t:"many",o:["DJ","Producer","Live act / band","Vocals","Visuals / VJ","Photo / video","Fashion / design","Nope, I’m here to dance"],req:1},
- {id:"about",sec:"What you bring",q:"Tell us about it.",t:"long",ph:"A few lines is plenty",show:a=>(a.create||[]).some(x=>!x.startsWith("Nope"))},
- {id:"links",sec:"What you bring",q:"Where can we hear or see it?",t:"text",ph:"SoundCloud, Mixcloud, Instagram, portfolio",show:a=>(a.create||[]).some(x=>!x.startsWith("Nope"))},
- {id:"level",sec:"What you bring",q:"How much have you played out?",t:"one",o:["Just starting","For friends","Small events","Regular gigs"],show:a=>(a.create||[]).some(x=>!x.startsWith("Nope"))},
- {id:"perform",sec:"What you bring",q:"Want to perform at a future Atmos pop-up?",t:"one",o:["Yes","Maybe","I just want to come"]},
+ {id:"perform",sec:"Spread the word",q:"Want to help make the next one happen?",t:"one",o:["I’d promote it","I’d help on the night","Just coming to dance"],req:1},
+ {id:"level",sec:"Spread the word",q:"How many people could you bring?",t:"one",o:["1–5","6–15","15+"],show:a=>a.perform==="I’d promote it"},
+ {id:"minimum_more",sec:"Spread the word",q:"Coming with anyone?",t:"text",ph:"Their Instagram handles, or skip",hint:"We approve friends together."},
  {id:"minimum",sec:"The vibe",q:"The minimum you expect from a night like this?",t:"many",o:["Good sound","Good people","No phones on the floor","Good drinks","A view","Dancing till late"],hint:"Tap what matters. No overthinking."},
- {id:"minimum_more",sec:"The vibe",q:"Anything else? (optional)",t:"text",ph:"One line, or skip"},
- {id:"crew",sec:"The vibe",q:"Know anyone in our crew or on the list?",t:"text",ph:"Their name or handle, or skip"},
- {id:"contact",sec:"Contact",q:"Best way to reach you?",t:"one",o:["Instagram DM","WhatsApp"],req:1},
- {id:"phone",sec:"Contact",q:"Your WhatsApp number (optional)",t:"tel",ph:"+961 …",show:a=>a.contact==="WhatsApp"},
- {id:"consent",sec:"Contact",q:"Last thing.",t:"consent",label:"I’m happy to be contacted about future events. I know filling this in doesn’t guarantee an invite.",req:1}
+ {id:"crew",sec:"The vibe",q:"Know anyone in our crew?",t:"text",ph:"Their name or handle, or skip"},
+ {id:"consent",sec:"Done",q:"Last thing.",t:"consent",label:"I’m happy to be contacted about future events. I know filling this in doesn’t guarantee an invite.",req:1}
 ];
 
-const A={}; let i=-1;
+const A={contact:"WhatsApp"}; let i=-1;
 const $=s=>document.querySelector(s);
 const stage=$("#stage"),err=$("#err"),back=$("#back"),next=$("#next"),nav=$("#nav");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -201,7 +194,7 @@ $("#mode").textContent=CONFIG.action?"":"Preview mode: answers aren’t sent any
 function intro(){
   i=-1; nav.hidden=false; back.hidden=true; next.textContent="Start"; next.classList.add("go");
   $("#prog").style.width="0";
-  stage.innerHTML=`<div class="fade"><h1>Didn’t get an invite?</h1><p>A few spots are still open for Altitude. Tell us who you are — whether you play, create, or just live for this music — and we’ll see if you belong on the mountain.</p><p class="hint">About 3 minutes.</p></div>`;
+  stage.innerHTML=`<div class="fade"><h1>Didn’t get an invite?</h1><p>A few spots are still open for Altitude. Tell us who you are and what you’re into — we’ll see if you belong on the mountain.</p><p class="hint">About 2 minutes.</p></div>`;
 }
 function render(){
   const vs=visible(), q=vs[i]; err.textContent="";
@@ -230,6 +223,7 @@ function save(){
 function ok(){
   const q=visible()[i]; if(!q.req) return true;
   const v=A[q.id]; const filled=Array.isArray(v)?v.length>0:!!v;
+  if(filled&&q.id==="phone"&&String(v).replace(/\D/g,"").length<7){err.textContent="That number looks short — add the full WhatsApp number.";return false;}
   if(!filled) err.textContent=q.t==="consent"?"Tick the box to send your answers.":"This one’s needed — quick answer is fine.";
   return filled;
 }
