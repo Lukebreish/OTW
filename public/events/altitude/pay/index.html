@@ -170,7 +170,7 @@
   <section id="tickets">
     <h2>TICKETS</h2>
     <p class="body">Got the invite? Confirm within 48 hours: pay by Whish Money or cash, then send it on WhatsApp.</p>
-    <div class="spots"><span class="label">Spots left</span><b id="spotsLeft">50 / 50</b></div>
+    <div class="spots"><span class="label">Spots left</span><b id="spotsLeft">— / 50</b></div>
     <div class="tiers" id="tiers"></div>
   </section>
 
@@ -329,8 +329,22 @@ $("#copyBtn").addEventListener("click", async () => {
   setTimeout(() => $("#copyBtn").textContent = "Copy", 1600);
 });
 
-$("#spotsLeft").textContent = CONFIG.spotsLeft > 0 ? CONFIG.spotsLeft + " / " + CONFIG.capacity : "Sold out";
 renderTiers(); renderContacts();
+// Live numbers from the "Seats" tab of the Altitude sheet (published as CSV; numbers only).
+const SEATS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQNBWHFJa0PpMtD8qKcCmYYHjBHB83fDwn0tZL9mANN4a5j7xfzGuZbJ7dh4xxsNisz4yJYPJfFXhuL/pub?gid=1751201370&single=true&output=csv";
+async function loadSeats(){
+  try {
+    const csv = await (await fetch(SEATS_CSV + "&t=" + Date.now())).text();
+    const rows = csv.split(/\r?\n/).map(r => r.split(","));
+    const num = re => { const r = rows.find(x => re.test(x[0])); const n = r ? parseInt(String(r[1]).replace(/\D/g, ""), 10) : NaN; return isNaN(n) ? null : n; };
+    const left = num(/seats left/i), eb = num(/early bird sold/i);
+    if (left !== null) CONFIG.spotsLeft = Math.max(0, Math.min(CONFIG.capacity, left));
+    if (eb !== null && eb >= 15) CONFIG.earlyBirdSoldOut = true;
+    $("#spotsLeft").textContent = CONFIG.spotsLeft > 0 ? CONFIG.spotsLeft + " / " + CONFIG.capacity : "Sold out";
+    renderTiers();
+  } catch (e) { $("#spotsLeft").textContent = CONFIG.spotsLeft + " / " + CONFIG.capacity; }
+}
+loadSeats(); setInterval(loadSeats, 60000);
 </script>
 </body>
 </html>
