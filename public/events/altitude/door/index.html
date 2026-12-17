@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Door · Altitude</title>
+<meta name="theme-color" content="#0c0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0c0a0a;--red:#f04a38;--dim:#7a2419;--ink:#efe6e3;--ok:#3ecf6e;--warn:#f5b83d;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--mono);min-height:100svh;display:flex;flex-direction:column}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--dim);font-size:11px;letter-spacing:.28em;color:var(--red);text-transform:uppercase}
+  header b{color:var(--ink);font-weight:500;letter-spacing:.12em}
+  main{flex:1;display:flex;flex-direction:column;padding:18px;gap:16px}
+  .card{flex:1;min-height:52vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;border:2px solid var(--dim);transition:background .2s,border-color .2s}
+  .card .icon{font-size:64px;line-height:1}
+  .card .st{font-size:26px;font-weight:500;letter-spacing:.12em;margin-top:14px}
+  .card .nm{font-size:30px;font-weight:500;margin-top:16px;word-break:break-word}
+  .card .sub{font-size:13px;letter-spacing:.16em;margin-top:8px;opacity:.85;text-transform:uppercase}
+  .card.ok{background:#0f2a18;border-color:var(--ok)} .card.ok .st{color:var(--ok)}
+  .card.go{background:#10261a;border-color:var(--ok)} .card.go .st{color:var(--ok)}
+  .card.warn{background:#2c2208;border-color:var(--warn)} .card.warn .st{color:var(--warn)}
+  .card.bad{background:#2c0d0a;border-color:var(--red)} .card.bad .st{color:var(--red)}
+  .btn{width:100%;padding:20px;font:500 16px var(--mono);letter-spacing:.2em;text-transform:uppercase;border:0;cursor:pointer;background:var(--ok);color:#06140b}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--dim)}
+  form.row{display:flex;gap:10px}
+  input{flex:1;min-width:0;background:transparent;border:1px solid var(--dim);color:var(--ink);font:16px var(--mono);letter-spacing:.14em;padding:14px;text-transform:uppercase;border-radius:0;outline:none}
+  input:focus{border-color:var(--red)}
+  .row .btn{width:auto;padding:14px 18px;font-size:13px;background:var(--red);color:var(--bg)}
+  .help{font-size:11px;letter-spacing:.12em;color:#9a6a62;line-height:1.7;text-align:center}
+  .pin{max-width:360px;margin:16vh auto 0;display:flex;flex-direction:column;gap:14px;text-align:center}
+  .pin h1{font-size:20px;font-weight:500;color:var(--red);letter-spacing:.14em}
+  .pin input{text-align:center;font-size:28px;letter-spacing:.5em}
+  .err{color:var(--red);font-size:12px;letter-spacing:.1em;min-height:16px}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><span>Altitude · Door</span><span id="count"></span></header>
+
+<section class="pin hidden" id="pinBox">
+  <h1>CREW ONLY</h1>
+  <p class="help">Enter the door PIN once. This phone remembers it until the night is over.</p>
+  <form id="pinForm" class="pin" style="margin:0"><input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="••••••"><button class="btn" style="background:var(--red);color:var(--bg)">Unlock</button></form>
+  <p class="err" id="pinErr"></p>
+</section>
+
+<main class="hidden" id="door">
+  <div class="card" id="card"><div class="icon">📷</div><div class="st">SCAN A TICKET</div><div class="sub">Open your phone camera and point it at the guest’s QR</div></div>
+  <button class="btn hidden" id="checkin">Let them in ✓</button>
+  <form class="row" id="manual"><input id="codeIn" placeholder="ALT-XXXXX" autocapitalize="characters" autocomplete="off"><button class="btn">Check</button></form>
+  <p class="help">No QR? Type the code printed under it. · <a href="#" id="lock" style="color:#9a6a62">Lock this phone</a></p>
+</main>
+
+<script>
+const SB = "/sb", KEY = "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q";
+const $ = id => document.getElementById(id);
+const store = { get(){ try { return localStorage.getItem("altitude_pin") || ""; } catch { return ""; } }, set(v){ try { localStorage.setItem("altitude_pin", v); } catch {} }, clear(){ try { localStorage.removeItem("altitude_pin"); } catch {} } };
+let PIN = store.get(), CODE = (new URLSearchParams(location.search).get("c") || "").trim().toUpperCase();
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const time = iso => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Beirut" });
+
+async function door(code, checkin){
+  const res = await fetch(SB + "/rest/v1/rpc/altitude_door", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_code: code, p_pin: PIN, p_checkin: !!checkin }) });
+  return res.json();
+}
+function card(cls, icon, st, nm, sub){
+  const c = $("card"); c.className = "card " + cls;
+  c.innerHTML = `<div class="icon">${icon}</div><div class="st">${st}</div>${nm ? `<div class="nm">${esc(nm)}</div>` : ""}${sub ? `<div class="sub">${sub}</div>` : ""}`;
+}
+function count(r){ if (r && r.total != null) $("count").innerHTML = `<b>${r.in}</b> / ${r.total} in`; }
+function showPin(msg){ $("door").classList.add("hidden"); $("pinBox").classList.remove("hidden"); $("pinErr").textContent = msg || ""; $("pin").value = ""; $("pin").focus(); }
+function showDoor(){ $("pinBox").classList.add("hidden"); $("door").classList.remove("hidden"); }
+
+async function check(code){
+  if (!code) return;
+  CODE = code; $("checkin").classList.add("hidden");
+  card("", "⏳", "CHECKING…", "", esc(code));
+  let r;
+  try { r = await door(code, false); } catch { return card("bad", "📶", "NO CONNECTION", "", "Try again in a second"); }
+  if (r.status === "bad_pin") { store.clear(); PIN = ""; return showPin("Wrong PIN."); }
+  count(r);
+  if (r.status === "paid") { card("ok", "✅", "PAID", r.name, esc(r.ticket || "") + " · " + esc(code)); $("checkin").classList.remove("hidden"); }
+  else if (r.status === "already") card("warn", "⚠️", "ALREADY IN", r.name, "Checked in at " + time(r.at) + " · check their ID");
+  else if (r.status === "void") card("bad", "❌", "CANCELLED", r.name, "This ticket was cancelled");
+  else card("bad", "❌", "NOT FOUND", "", "No ticket with code " + esc(code));
+}
+$("checkin").onclick = async () => {
+  $("checkin").classList.add("hidden");
+  let r;
+  try { r = await door(CODE, true); } catch { $("checkin").classList.remove("hidden"); return; }
+  count(r);
+  if (r.status === "checked_in") card("go", "🎉", "IN — ENJOY", r.name, "Checked in");
+  else if (r.status === "already") card("warn", "⚠️", "ALREADY IN", r.name, "Checked in at " + time(r.at));
+  else check(CODE);
+};
+$("manual").onsubmit = e => { e.preventDefault(); let v = $("codeIn").value.trim().toUpperCase(); if (v && !v.startsWith("ALT-")) v = "ALT-" + v; $("codeIn").value = ""; history.replaceState(null, "", "?c=" + encodeURIComponent(v)); check(v); };
+$("pinForm").onsubmit = async e => {
+  e.preventDefault(); PIN = $("pin").value.trim();
+  const r = await door(CODE || "ALT-0", false).catch(() => null);
+  if (!r) return showPin("No connection.");
+  if (r.status === "bad_pin") return showPin("Wrong PIN.");
+  store.set(PIN); showDoor(); count(r); if (CODE) check(CODE);
+};
+$("lock").onclick = e => { e.preventDefault(); store.clear(); PIN = ""; showPin(""); };
+
+if (!PIN) showPin(""); else { showDoor(); if (CODE) check(CODE); else door("ALT-0", false).then(r => r.status === "bad_pin" ? (store.clear(), PIN = "", showPin("Wrong PIN.")) : count(r)).catch(() => {}); }
+</script>
+</body>
+</html>
