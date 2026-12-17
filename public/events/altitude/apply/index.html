@@ -166,7 +166,7 @@ input::placeholder, textarea::placeholder { color: rgba(255, 59, 47, 0.45); }
    action: your form's URL ending in /formResponse
    fields: question id → Google Form entry id (e.g. "entry.123456")
    Leave action empty to run in preview mode (nothing is sent). */
-const CONFIG={action:"https://docs.google.com/forms/d/e/1FAIpQLSe4k-9GupXYNqxvNhyejxfk25KxfgD_ufSn1o0Xvy6Ii0YEew/formResponse",fields:{name:"entry.1207025900",ig:"entry.94474992",age:"entry.1311072096",based:"entry.1363540064",genres:"entry.1133239343",artists:"entry.401720492",track:"entry.1216682393",often:"entry.1612884139",clubs:"entry.857415580",create:"entry.289400472",about:"entry.1138423187",links:"entry.1199799953",level:"entry.518967525",perform:"entry.1377001962",minimum:"entry.1485398749",minimum_more:"entry.1365978881",crew:"entry.2087874710",contact:"entry.978969311",phone:"entry.503380201",consent:"entry.1918264325"}};
+const CONFIG={action:"https://docs.google.com/forms/d/e/1FAIpQLSe4k-9GupXYNqxvNhyejxfk25KxfgD_ufSn1o0Xvy6Ii0YEew/formResponse",pageHistory:"0,1",fields:{name:"entry.1207025900",ig:"entry.94474992",age:"entry.1311072096",phone:"entry.1363540064",genres:"entry.1133239343",track:"entry.401720492",often:"entry.1216682393",perform:"entry.857415580",minimum_more:"entry.289400472",minimum:"entry.1138423187",crew:"entry.1377001962",consent:"entry.518967525"}};
 
 const Q=[
  {id:"name",sec:"About you",q:"What should we call you?",t:"text",ph:"Name or artist name",req:1},
@@ -243,9 +243,12 @@ function young(){
 function send(){
   if(CONFIG.action){
     const form=document.createElement("form"); form.method="POST"; form.action=CONFIG.action; form.target="sink"; form.hidden=true;
+    // The Google Form starts with a section break, so answers live on page 2: tell Google which pages were seen.
+    if(CONFIG.pageHistory){const ph=document.createElement("input"); ph.name="pageHistory"; ph.value=CONFIG.pageHistory; form.appendChild(ph);}
     for(const [k,entry] of Object.entries(CONFIG.fields)){
       if(!entry||A[k]==null||A[k]==="") continue;
-      const val=k==="consent"?"Yes":[].concat(A[k]).join(", ");
+      let val=k==="consent"?"Yes":[].concat(A[k]).join(", ");
+      if(k==="perform"&&A.level) val+=" · could bring "+A.level;
       const inp=document.createElement("input"); inp.name=entry; inp.value=val; form.appendChild(inp);
     }
     document.body.appendChild(form); form.submit();
