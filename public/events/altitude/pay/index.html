@@ -145,7 +145,7 @@
   </svg>
 
   <div class="hero">
-    <p class="label">Christmas night, up high</p>
+    <p class="label" id="hello">Christmas night, up high</p>
     <h1>ALTITUDE</h1>
     <div class="outline">BY INVITATION ONLY</div>
   </div>
@@ -345,6 +345,19 @@ async function loadSeats(){
   } catch (e) { $("#spotsLeft").textContent = CONFIG.spotsLeft + " / " + CONFIG.capacity; }
 }
 loadSeats(); setInterval(loadSeats, 60000);
+</script>
+<script>
+/* Personal invite: /events/altitude/pay/?n=FirstName */
+(function(){
+  var n=(new URLSearchParams(location.search).get("n")||"").trim().slice(0,18);
+  if(!n) return;
+  document.getElementById("hello").textContent=n+", you\u2019re invited";
+  document.title=n+" \u00b7 Your invite \u00b7 Altitude";
+  var a=document.createElement("a");
+  a.className="btn ghost cal"; a.textContent="Get your invite visual";
+  a.href="/events/altitude/card/?n="+encodeURIComponent(n);
+  var cal=document.querySelector("a.cal"); if(cal) cal.parentNode.insertBefore(a,cal.nextSibling);
+})();
 </script>
 </body>
 </html>
