@@ -249,9 +249,8 @@
   addEventListener('scroll', show, { passive: true }); setTimeout(show, 4300);
 
   /* ===== Live block =====
-     SEATS_CSV: the "Seats" tab published to the web as CSV
-     (Sheets → File → Share → Publish to web → Seats → CSV). Leave "" to use SEATS_FALLBACK. */
-  const SEATS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQNBWHFJa0PpMtD8qKcCmYYHjBHB83fDwn0tZL9mANN4a5j7xfzGuZbJ7dh4xxsNisz4yJYPJfFXhuL/pub?gid=1751201370&single=true&output=csv";
+     Seats left is set by hand at /events/altitude/seats/ (PIN), not from the sheet. */
+  const SEATS_RPC = "/sb/rest/v1/rpc/altitude_seats", SB_KEY = "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q";
   const SEATS_FALLBACK = 50, CAPACITY = 50;
   const DOORS = new Date("2026-12-25T19:30:00+02:00").getTime();
   const pad = n => String(n).padStart(2, "0");
@@ -272,12 +271,9 @@
     if (n === 0) { document.querySelector(".seats .n i").textContent = " / 50 · full"; }
   }
   async function loadSeats(){
-    if (!SEATS_CSV) return showSeats(SEATS_FALLBACK);
     try {
-      const csv = await (await fetch(SEATS_CSV + (SEATS_CSV.includes("?") ? "&" : "?") + "t=" + Date.now())).text();
-      const row = csv.split(/\r?\n/).map(r => r.split(",")).find(r => /seats left/i.test(r[0]));
-      const n = row ? parseInt(row[1].replace(/\D/g, ""), 10) : NaN;
-      showSeats(isNaN(n) ? SEATS_FALLBACK : n);
+      const n = await (await fetch(SEATS_RPC, { method: "POST", headers: { apikey: SB_KEY, "Content-Type": "application/json" }, body: "{}" })).json();
+      showSeats(typeof n === "number" ? n : SEATS_FALLBACK);
     } catch { showSeats(SEATS_FALLBACK); }
   }
   setTimeout(loadSeats, 600); setInterval(loadSeats, 60000);

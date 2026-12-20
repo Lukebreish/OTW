@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Seats · Altitude</title>
+<meta name="theme-color" content="#060505">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#060505;color:#f04a38;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .w{width:100%;max-width:360px;text-align:center}
+  .cap{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#a65a50}
+  h1{font-size:13px;letter-spacing:.34em;font-weight:500;margin:6px 0 28px}
+  .n{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0}
+  .n input{width:130px;background:transparent;border:0;border-bottom:2px solid #f04a38;color:#efe6e3;font:500 64px 'IBM Plex Mono',monospace;text-align:center;-moz-appearance:textfield}
+  .n input::-webkit-outer-spin-button,.n input::-webkit-inner-spin-button{-webkit-appearance:none}
+  .n button{width:52px;height:52px;border:1px solid #f04a38;background:transparent;color:#f04a38;font:500 26px 'IBM Plex Mono',monospace;cursor:pointer}
+  .of{color:#a65a50;font-size:14px;letter-spacing:.1em}
+  .btn{display:block;width:100%;margin-top:22px;padding:16px;background:#f04a38;color:#060505;border:0;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.26em;cursor:pointer}
+  .pin input{width:100%;background:transparent;border:1px solid #7a2419;color:#efe6e3;font:500 24px 'IBM Plex Mono',monospace;letter-spacing:.4em;text-align:center;padding:14px}
+  .msg{min-height:20px;margin-top:14px;font-size:11px;letter-spacing:.18em;color:#efe6e3}
+  .hidden{display:none}
+  a.lock{display:inline-block;margin-top:26px;color:#7a2419;font-size:10px;letter-spacing:.24em;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="cap">Altitude · crew only</div>
+  <h1>SEATS LEFT ON THE SITE</h1>
+
+  <div id="pinbox" class="pin">
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" maxlength="12">
+    <button class="btn" id="go">UNLOCK</button>
+  </div>
+
+  <div id="ctl" class="hidden">
+    <div class="n">
+      <button id="minus" aria-label="One less">−</button>
+      <input id="left" type="number" min="0" max="50" inputmode="numeric">
+      <button id="plus" aria-label="One more">+</button>
+    </div>
+    <div class="of">/ 50 on the event page and pay page</div>
+    <button class="btn" id="save">SAVE</button>
+    <a class="lock" id="lockme">LOCK THIS PHONE</a>
+  </div>
+  <div class="msg" id="msg"></div>
+</div>
+<script>
+const RPC = "/sb/rest/v1/rpc/altitude_set_seats", KEY = "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q";
+const $ = id => document.getElementById(id);
+let PIN = ""; try { PIN = localStorage.getItem("altitude_admin_pin") || ""; } catch (e) {}
+const call = async left => (await fetch(RPC, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_pin: PIN, p_left: left }) })).json();
+const say = t => { $("msg").textContent = t; };
+async function unlock(){
+  say("…");
+  let r; try { r = await call(null); } catch (e) { return say("No connection. Try again."); }
+  if (!r.ok) { PIN = ""; try { localStorage.removeItem("altitude_admin_pin"); } catch (e) {} $("pinbox").classList.remove("hidden"); $("ctl").classList.add("hidden"); return say("Wrong PIN."); }
+  try { localStorage.setItem("altitude_admin_pin", PIN); } catch (e) {}
+  $("left").value = r.left; $("pinbox").classList.add("hidden"); $("ctl").classList.remove("hidden"); say("Live now: " + r.left + " / 50");
+}
+$("go").onclick = () => { PIN = $("pin").value.trim(); if (PIN) unlock(); };
+$("pin").onkeydown = e => { if (e.key === "Enter") $("go").click(); };
+const clamp = v => Math.max(0, Math.min(50, parseInt(v, 10) || 0));
+$("minus").onclick = () => { $("left").value = clamp($("left").value) - 1 < 0 ? 0 : clamp($("left").value) - 1; };
+$("plus").onclick = () => { $("left").value = Math.min(50, clamp($("left").value) + 1); };
+$("save").onclick = async () => {
+  const v = clamp($("left").value); $("left").value = v; say("Saving…");
+  let r; try { r = await call(v); } catch (e) { return say("No connection. Not saved."); }
+  say(r.ok ? "Saved ✓ The site now shows " + r.left + " / 50" : "Wrong PIN. Not saved.");
+};
+$("lockme").onclick = () => { try { localStorage.removeItem("altitude_admin_pin"); } catch (e) {} location.reload(); };
+if (PIN) unlock();
+</script>
+</body>
+</html>

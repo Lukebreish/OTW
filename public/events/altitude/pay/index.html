@@ -330,16 +330,11 @@ $("#copyBtn").addEventListener("click", async () => {
 });
 
 renderTiers(); renderContacts();
-// Live numbers from the "Seats" tab of the Altitude sheet (published as CSV; numbers only).
-const SEATS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQNBWHFJa0PpMtD8qKcCmYYHjBHB83fDwn0tZL9mANN4a5j7xfzGuZbJ7dh4xxsNisz4yJYPJfFXhuL/pub?gid=1751201370&single=true&output=csv";
+// Seats left is set by hand at /events/altitude/seats/ (PIN), not from the sheet.
 async function loadSeats(){
   try {
-    const csv = await (await fetch(SEATS_CSV + "&t=" + Date.now())).text();
-    const rows = csv.split(/\r?\n/).map(r => r.split(","));
-    const num = re => { const r = rows.find(x => re.test(x[0])); const n = r ? parseInt(String(r[1]).replace(/\D/g, ""), 10) : NaN; return isNaN(n) ? null : n; };
-    const left = num(/seats left/i), eb = num(/early bird sold/i);
-    if (left !== null) CONFIG.spotsLeft = Math.max(0, Math.min(CONFIG.capacity, left));
-    if (eb !== null && eb >= 15) CONFIG.earlyBirdSoldOut = true;
+    const left = await (await fetch("/sb/rest/v1/rpc/altitude_seats", { method: "POST", headers: { apikey: "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q", "Content-Type": "application/json" }, body: "{}" })).json();
+    if (typeof left === "number") CONFIG.spotsLeft = Math.max(0, Math.min(CONFIG.capacity, left));
     $("#spotsLeft").textContent = CONFIG.spotsLeft > 0 ? CONFIG.spotsLeft + " / " + CONFIG.capacity : "Sold out";
     renderTiers();
   } catch (e) { $("#spotsLeft").textContent = CONFIG.spotsLeft + " / " + CONFIG.capacity; }
