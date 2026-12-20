@@ -255,16 +255,25 @@ async function fetchTicket(){
 
 function render(r){
   const guest = r.ticket === "Guest list";
-  const fn = first(r.name);
+  const general = /^dear\b/i.test(String(r.name).trim());   // shared "Dear Guest" link
+  const fn = general ? "Guest" : first(r.name);
   if (!state){
     app.innerHTML = ""; app.append($("tpl").content.cloneNode(true));
-    $("hi").textContent = "Hey " + fn;
-    $("no").innerHTML = r.no ? String(r.no).padStart(2, "0") + (r.no <= 50 ? "<i> / 50</i>" : "") : "—";
+    $("hi").textContent = general ? "Dear guest" : "Hey " + fn;
+    if (general) $("no").parentNode.hidden = true;
+    else $("no").innerHTML = r.no ? String(r.no).padStart(2, "0") + (r.no <= 50 ? "<i> / 50</i>" : "") : "—";
     $("name").textContent = fn;
     $("code").textContent = code;
     const qr = qrcode(0, "M"); qr.addData("https://offtheworld.be/events/altitude/door/?c=" + encodeURIComponent(code)); qr.make();
     $("qr").innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-    const msg = `Hi, it's ${fn} (${code}). Just paid for ALTITUDE, screenshot attached.`;
+    const msg = general ? `Hi, I'm ________. Just paid for ALTITUDE, screenshot attached.` : `Hi, it's ${fn} (${code}). Just paid for ALTITUDE, screenshot attached.`;
+    if (general) {
+      document.querySelector(".lock span").textContent = "Your own ticket comes after payment";
+      const last = document.querySelector("#unlock .steps li:last-child div"); if (last) last.textContent = "We send you your own personal link with your ticket and guest number.";
+      document.querySelector("#unlock .body").textContent = "You've been invited. Pay, send us the screenshot with your name, and we'll send you your own ticket.";
+      const f = document.querySelector(".foot p"); if (f) f.innerHTML = "Questions? WhatsApp Luke or Köalis.";
+    }
+    document.title = (general ? "You're invited" : fn) + " · Altitude";
     $("waK").href = `https://wa.me/${WA.k}?text=` + encodeURIComponent(msg);
     $("waL").href = `https://wa.me/${WA.l}?text=` + encodeURIComponent(msg);
     document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
@@ -273,20 +282,19 @@ function render(r){
     });
     const t = $("t"), tear = t.querySelector(".tear");
     const place = () => t.style.setProperty("--cut", tear.offsetTop + "px"); place(); addEventListener("resize", place);
-    document.title = fn + " · Altitude";
   }
   const was = state && state.paid;
   state = r;
-  const paid = !!r.paid;
+  const paid = !!r.paid && !general;
   const tw = $("tw");
   tw.classList.toggle("locked", !paid);
   if (paid && was === false) { tw.classList.add("unlocked"); navigator.vibrate && navigator.vibrate(60); }
   const chip = $("chip");
   chip.className = "chip " + (paid ? "ok" : "locked");
-  chip.textContent = paid ? (guest ? "GUEST LIST · YOU'RE IN" : "PAID · YOU'RE IN") : "SEAT HELD · NOT PAID YET";
+  chip.textContent = paid ? (guest ? "GUEST LIST · YOU'RE IN" : "PAID · YOU'RE IN") : (general ? "INVITE · NOT PAID YET" : "SEAT HELD · NOT PAID YET");
   $("kicker").textContent = paid ? "CONGRATS — YOU’RE IN." : "ALMOST THERE.";
-  $("head").textContent = paid ? "One of fifty." : "Your seat is held.";
-  $("tk").textContent = [r.no ? "Guest " + String(r.no).padStart(2, "0") + (r.no <= 50 ? " / 50" : "") : "", r.ticket || ""].filter(Boolean).join(" · ");
+  $("head").textContent = paid ? "One of fifty." : (general ? "You’re invited." : "Your seat is held.");
+  $("tk").textContent = general ? "Invite" : [r.no ? "Guest " + String(r.no).padStart(2, "0") + (r.no <= 50 ? " / 50" : "") : "", r.ticket || ""].filter(Boolean).join(" · ");
   $("unlock").hidden = paid;
 
   // tiers (only while locked)
