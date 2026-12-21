@@ -345,7 +345,7 @@ function render(r){
     app.innerHTML = ""; app.append($("tpl").content.cloneNode(true));
     $("hi").textContent = general ? "Dear guest" : "Hey " + fn;
     if (general) $("no").parentNode.hidden = true;
-    else $("no").innerHTML = r.no ? String(r.no).padStart(2, "0") + (r.no <= 50 ? "<i> / 50</i>" : "") : "—";
+    else $("no").innerHTML = guest ? "00<i> / 50</i>" : r.no ? String(r.no).padStart(2, "0") + (r.no <= 50 ? "<i> / 50</i>" : "") : "—";
     $("name").textContent = fn;
     $("code").textContent = code;
     const qr = qrcode(0, "M"); qr.addData("https://offtheworld.be/events/altitude/door/?c=" + encodeURIComponent(code)); qr.make();
@@ -378,7 +378,7 @@ function render(r){
   chip.textContent = paid ? (guest ? "GUEST LIST · YOU'RE IN" : "PAID · YOU'RE IN") : (general ? "INVITE · NOT PAID YET" : "SEAT HELD · NOT PAID YET");
   $("kicker").textContent = paid ? "CONGRATS — YOU’RE IN." : "ALMOST THERE.";
   $("head").textContent = paid ? "One of fifty." : (general ? "You’re invited." : "Your seat is held.");
-  $("tk").textContent = general ? "Invite" : [r.no ? "Guest " + String(r.no).padStart(2, "0") + (r.no <= 50 ? " / 50" : "") : "", r.ticket || ""].filter(Boolean).join(" · ");
+  $("tk").textContent = general ? "Invite" : [guest ? "Guest 00 / 50" : r.no ? "Guest " + String(r.no).padStart(2, "0") + (r.no <= 50 ? " / 50" : "") : "", r.ticket || ""].filter(Boolean).join(" · ");
   $("unlock").hidden = paid;
 
   // tiers (only while locked)
