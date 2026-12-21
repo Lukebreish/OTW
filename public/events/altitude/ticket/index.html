@@ -117,14 +117,15 @@
   .seq-line path{fill:none;stroke:var(--red);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
   .seq-line .ghost{stroke:#2a1210}
   .seq-line .hot{stroke-width:2.2;filter:url(#seqGlow)}
-  .seq-line .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
-  .seq.on .draw{stroke-dashoffset:0}
+  .seq-line .head{fill:var(--ink);filter:url(#seqGlow)}
+  .seq-line .head-ring{fill:none;stroke:var(--red);stroke-width:1}
   .seq-line .dot{fill:var(--red)}
   .seq-line .pulse{fill:none;stroke:var(--red);stroke-width:1;transform-origin:32px 62px;animation:seqPulse 2.4s ease-out infinite}
   @keyframes seqPulse{0%{r:3;opacity:.9}100%{r:22;opacity:0}}
   .seq-line .flick{animation:seqFlick 1.6s steps(2) infinite}
   @keyframes seqFlick{0%,100%{opacity:1}50%{opacity:.72}}
-  .stage{position:relative;height:200px;padding-left:84px;padding-top:40px}
+  .stage{position:relative;height:200px;padding-left:84px;padding-top:40px;opacity:.28;transition:opacity .35s}
+  .stage.lit{opacity:1}
   .stage .st{font-size:11px;letter-spacing:.3em;color:var(--mid);text-transform:uppercase}
   .stage .st b{color:var(--red);font-weight:500;font-size:22px;letter-spacing:.06em;margin-right:10px;vertical-align:-2px}
   .stage .sk{font-size:10px;letter-spacing:.32em;color:var(--red);margin-top:10px;text-transform:uppercase}
@@ -134,7 +135,7 @@
   .stage.peak .sa{font-size:30px;color:var(--red);text-shadow:0 0 18px rgba(240,74,56,.35)}
   .stage + .stage::before{content:"";position:absolute;left:84px;right:0;top:0;border-top:1px solid #1d0d0b}
   .seq-end{padding-left:84px;font-size:10px;letter-spacing:.3em;color:var(--mid);margin-top:2px}
-  @media (prefers-reduced-motion:reduce){.seq-line .draw{transition:none;stroke-dashoffset:0}.seq-line .pulse,.seq-line .flick{animation:none}}
+  @media (prefers-reduced-motion:reduce){.seq-line .pulse,.seq-line .flick{animation:none}.stage{opacity:1}}
   .msg{text-align:center;margin-top:30vh}
   .msg h1{font-size:22px;font-weight:500;margin-bottom:10px}
   .msg p{color:var(--ink);font-size:13px;line-height:1.7}
@@ -221,21 +222,26 @@
       <svg class="seq-line" viewBox="0 0 64 800" preserveAspectRatio="none" aria-hidden="true">
         <defs><filter id="seqGlow" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
         <path class="ghost" d="M32 0 V800"/>
+        <clipPath id="seqClip"><rect id="seqClipRect" x="-40" y="0" width="144" height="0"/></clipPath>
+        <g clip-path="url(#seqClip)">
         <!-- 01 the opening: one pulse -->
-        <path class="draw" d="M32 0 V52 L36 56 L26 66 L44 72 L30 80 L34 84 L32 86 V200"/>
+        <path d="M32 0 V52 L36 56 L26 66 L44 72 L30 80 L34 84 L32 86 V200"/>
         <circle class="pulse" cx="32" cy="62" r="3"/>
         <!-- 02 the connection: two lines become one -->
-        <path class="draw" d="M32 200 C32 214 14 220 14 240 V268 C14 300 32 306 32 330 V400"/>
-        <path class="draw" d="M32 200 C32 214 50 220 50 240 V268 C50 300 32 306 32 330"/>
+        <path d="M32 200 C32 214 14 220 14 240 V268 C14 300 32 306 32 330 V400"/>
+        <path d="M32 200 C32 214 50 220 50 240 V268 C50 300 32 306 32 330"/>
         <circle class="dot" cx="32" cy="330" r="2.6"/>
         <!-- 03 the peak: full signal -->
-        <path class="draw hot flick" d="M32.0 400 L27.1 405 L38.2 410 L24.4 415 L41.2 420 L21.1 425 L44.6 430 L17.7 435 L48.0 440 L14.3 445 L51.3 450 L11.2 455 L54.2 460 L8.5 465 L56.7 470 L6.3 475 L58.5 480 L4.9 485 L59.6 490 L4.1 495 L60.0 500 L4.1 505 L59.6 510 L4.9 515 L58.5 520 L6.3 525 L56.7 530 L8.5 535 L54.2 540 L11.2 545 L51.3 550 L14.3 555 L48.0 560 L17.7 565 L44.6 570 L21.1 575 L41.2 580 L24.4 585 L38.2 590 L27.1 595 L32.0 600"/>
+        <path class="hot flick" d="M32.0 400 L27.1 405 L38.2 410 L24.4 415 L41.2 420 L21.1 425 L44.6 430 L17.7 435 L48.0 440 L14.3 445 L51.3 450 L11.2 455 L54.2 460 L8.5 465 L56.7 470 L6.3 475 L58.5 480 L4.9 485 L59.6 490 L4.1 495 L60.0 500 L4.1 505 L59.6 510 L4.9 515 L58.5 520 L6.3 525 L56.7 530 L8.5 535 L54.2 540 L11.2 545 L51.3 550 L14.3 555 L48.0 560 L17.7 565 L44.6 570 L21.1 575 L41.2 580 L24.4 585 L38.2 590 L27.1 595 L32.0 600"/>
         <!-- 04 the collision: lines crossing -->
-        <path class="draw" d="M32 600 C4 625 60 650 10 680 S58 735 32 760 V800"/>
-        <path class="draw" d="M32 600 C60 625 4 650 54 680 S6 735 32 760"/>
-        <path class="draw" d="M32 600 C20 630 46 655 22 690 S44 740 32 760"/>
-        <path class="draw" d="M32 600 C44 630 18 655 42 690 S20 740 32 760"/>
+        <path d="M32 600 C4 625 60 650 10 680 S58 735 32 760 V800"/>
+        <path d="M32 600 C60 625 4 650 54 680 S6 735 32 760"/>
+        <path d="M32 600 C20 630 46 655 22 690 S44 740 32 760"/>
+        <path d="M32 600 C44 630 18 655 42 690 S20 740 32 760"/>
         <circle class="dot" cx="32" cy="760" r="3"/>
+              </g>
+        <circle class="head-ring" id="seqHeadRing" cx="32" cy="0" r="7"/>
+        <circle class="head" id="seqHead" cx="32" cy="0" r="3"/>
       </svg>
       <div class="stage">
         <div class="st"><b>19:00</b></div>
@@ -409,13 +415,32 @@ async function load(){
   timer = setInterval(async () => { try { const n = await fetchTicket(); if (n && n.valid) render(n); } catch (e) {} }, 30000);
   document.addEventListener("visibilitychange", async () => { if (!document.hidden) { try { const n = await fetchTicket(); if (n && n.valid) render(n); } catch (e) {} } });
 }
-function initSeqOnce(){ if (window.__seq) return; window.__seq = 1;// night sequence: measure each line, draw it in when it scrolls into view
-(function initSeq(){
-  const seq = document.getElementById("seq"); if (!seq) return setTimeout(initSeq, 300);
-  seq.querySelectorAll(".draw").forEach(p => p.style.setProperty("--len", Math.ceil(p.getTotalLength() * 1.05)));
-  if (!("IntersectionObserver" in window)) return seq.classList.add("on");
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { seq.classList.add("on"); o.disconnect(); } }), { threshold: .25 }).observe(seq);
-})();}
+function initSeqOnce(){
+  if (window.__seq) return; window.__seq = 1;
+  // night sequence: the line follows the scroll, down and back up
+  const seq = document.getElementById("seq"); if (!seq) return;
+  const clip = document.getElementById("seqClipRect"), head = document.getElementById("seqHead"), ring = document.getElementById("seqHeadRing");
+  const stages = [...seq.querySelectorAll(".stage")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const set = y => {
+    clip.setAttribute("height", y);
+    head.setAttribute("cy", y); ring.setAttribute("cy", y);
+    const show = y > 2 && y < 798 ? 1 : 0; head.style.opacity = ring.style.opacity = show;
+    stages.forEach((st, i) => st.classList.toggle("lit", y >= i * 200 + 30));
+  };
+  if (reduce) return set(800);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = seq.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height));
+    set(p * 800);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  update();
+}
 load();
 </script>
 </body>
