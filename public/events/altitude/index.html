@@ -124,6 +124,33 @@
   @keyframes pulse{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(1.12,1.4)}}
 
   @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.draw,.title .ln{stroke-dashoffset:0}.title .fill,.rail,.scroll,.win{opacity:1}.rv{opacity:1;transform:none}.frame img{transform:none}.cta{transform:translate(-50%,0)}.rule{transform:none}}
+  /* the night sequence */
+  .seq{--mid:#a65a50}
+  .seq{position:relative;margin-top:6px}
+  .seq-intro{font-size:11px;letter-spacing:.2em;color:var(--mid);text-transform:uppercase;margin:-4px 0 18px}
+  .seq-line{position:absolute;left:0;top:0;width:64px;height:100%;overflow:visible}
+  .seq-line path{fill:none;stroke:var(--red);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .seq-line .ghost{stroke:#2a1210}
+  .seq-line .hot{stroke-width:2.2;filter:url(#seqGlow)}
+  .seq-line .head{fill:var(--ink);filter:url(#seqGlow)}
+  .seq-line .head-ring{fill:none;stroke:var(--red);stroke-width:1}
+  .seq-line .dot{fill:var(--red)}
+  .seq-line .pulse{fill:none;stroke:var(--red);stroke-width:1;transform-origin:32px 62px;animation:seqPulse 2.4s ease-out infinite}
+  @keyframes seqPulse{0%{r:3;opacity:.9}100%{r:22;opacity:0}}
+  .seq-line .flick{animation:seqFlick 1.6s steps(2) infinite}
+  @keyframes seqFlick{0%,100%{opacity:1}50%{opacity:.72}}
+  .stage{position:relative;height:200px;padding-left:84px;padding-top:40px;opacity:.28;transition:opacity .35s}
+  .stage.lit{opacity:1}
+  .stage .st{font-size:11px;letter-spacing:.3em;color:var(--mid);text-transform:uppercase}
+  .stage .st b{color:var(--red);font-weight:500;font-size:22px;letter-spacing:.06em;margin-right:10px;vertical-align:-2px}
+  .stage .sk{font-size:10px;letter-spacing:.32em;color:var(--red);margin-top:10px;text-transform:uppercase}
+  .stage .sa{font-size:24px;font-weight:500;color:var(--ink);letter-spacing:.08em;margin-top:4px;line-height:1.15}
+  .stage .sa i{font-style:normal;color:var(--red);margin-right:.35em}
+  .stage .sd{font-size:11px;color:var(--mid);letter-spacing:.08em;margin-top:6px;line-height:1.5}
+
+  .stage + .stage::before{content:"";position:absolute;left:84px;right:0;top:0;border-top:1px solid #1d0d0b}
+  .seq-end{padding-left:84px;font-size:10px;letter-spacing:.3em;color:var(--mid);margin-top:2px}
+  @media (prefers-reduced-motion:reduce){.seq-line .pulse,.seq-line .flick{animation:none}.stage{opacity:1}}
 </style>
 </head>
 <body>
@@ -206,14 +233,69 @@
     <div class="grid rv">
       <div><span class="cap">Date</span><p>25.12.2026<br>Doors 19:30</p></div>
       <div><span class="cap">Sound</span><p>Deep · Tech<br>Minimal</p></div>
-      <div><span class="cap">Line up</span><p>Köalis · Luke<br>Miamishigh</p></div>
+      <div><span class="cap">Line up</span><p>Mabz · Köalis<br>Miamishigh · Luke</p></div>
       <div><span class="cap">Location</span><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Disclosed on the day</p></div>
     </div>
     <p class="invite rv">BY INVITATION ONLY</p>
   </section>
 
   <section>
-    <div class="bar cap rv" style="margin-bottom:14px"><span>The place</span><span>02 / 03</span></div>
+    <div class="bar cap rv" style="margin-bottom:6px"><span>The night sequence</span><span>02 / 04</span></div>
+    <p class="seq-intro rv">Four stages · one line · 19:00 → late</p>
+    <div class="seq" id="seq">
+      <svg class="seq-line" viewBox="0 0 64 800" preserveAspectRatio="none" aria-hidden="true">
+        <defs><filter id="seqGlow" x="-50%" y="-10%" width="200%" height="120%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <path class="ghost" d="M32 0 V800"/>
+        <clipPath id="seqClip"><rect id="seqClipRect" x="-40" y="0" width="144" height="0"/></clipPath>
+        <g clip-path="url(#seqClip)">
+        <!-- 01 the opening: one pulse -->
+        <path d="M32 0 V52 L36 56 L26 66 L44 72 L30 80 L34 84 L32 86 V200"/>
+        <circle class="pulse" cx="32" cy="62" r="3"/>
+        <!-- 02 the connection: two lines become one -->
+        <path d="M32 200 C32 214 14 220 14 240 V268 C14 300 32 306 32 330 V400"/>
+        <path d="M32 200 C32 214 50 220 50 240 V268 C50 300 32 306 32 330"/>
+        <circle class="dot" cx="32" cy="330" r="2.6"/>
+        <!-- 03 the peak: full signal -->
+        <path class="hot flick" d="M32.0 400 L27.1 405 L38.2 410 L24.4 415 L41.2 420 L21.1 425 L44.6 430 L17.7 435 L48.0 440 L14.3 445 L51.3 450 L11.2 455 L54.2 460 L8.5 465 L56.7 470 L6.3 475 L58.5 480 L4.9 485 L59.6 490 L4.1 495 L60.0 500 L4.1 505 L59.6 510 L4.9 515 L58.5 520 L6.3 525 L56.7 530 L8.5 535 L54.2 540 L11.2 545 L51.3 550 L14.3 555 L48.0 560 L17.7 565 L44.6 570 L21.1 575 L41.2 580 L24.4 585 L38.2 590 L27.1 595 L32.0 600"/>
+        <!-- 04 the collision: lines crossing -->
+        <path d="M32 600 C4 625 60 650 10 680 S58 735 32 760 V800"/>
+        <path d="M32 600 C60 625 4 650 54 680 S6 735 32 760"/>
+        <path d="M32 600 C20 630 46 655 22 690 S44 740 32 760"/>
+        <path d="M32 600 C44 630 18 655 42 690 S20 740 32 760"/>
+        <circle class="dot" cx="32" cy="760" r="3"/>
+              </g>
+        <circle class="head-ring" id="seqHeadRing" cx="32" cy="0" r="7"/>
+        <circle class="head" id="seqHead" cx="32" cy="0" r="3"/>
+      </svg>
+      <div class="stage">
+        <div class="st"><b>19:00</b></div>
+        <div class="sk">01 · The opening</div>
+        <div class="sa">MABZ</div>
+        <div class="sd">A single pulse. The room finds its rhythm.</div>
+      </div>
+      <div class="stage">
+        <div class="st"><b>21:00</b></div>
+        <div class="sk">02 · The connection</div>
+        <div class="sa">KÖALIS<br><i>×</i>MIAMISHIGH</div>
+        <div class="sd">Two signals, one line.</div>
+      </div>
+      <div class="stage peak">
+        <div class="st"><b>23:00</b></div>
+        <div class="sk">03 · The peak</div>
+        <div class="sa">LUKE</div>
+        <div class="sd">Full intensity.</div>
+      </div>
+      <div class="stage">
+        <div class="st"><b>LATE</b></div>
+        <div class="sk">04 · The collision</div>
+        <div class="sa">B2B</div>
+        <div class="sd">Everyone, back to back, till it ends.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="bar cap rv" style="margin-bottom:14px"><span>The place</span><span>03 / 04</span></div>
     <figure class="frame rv" id="villa">
       <img src="/events/altitude/villa.jpg" alt="The villa at night, lit up above the pines" width="896" height="676" loading="lazy">
     </figure>
@@ -223,7 +305,7 @@
   </section>
 
   <section>
-    <div class="bar cap rv" style="margin-bottom:14px"><span>How to get in</span><span>03 / 03</span></div>
+    <div class="bar cap rv" style="margin-bottom:14px"><span>How to get in</span><span>04 / 04</span></div>
     <h2 class="rv">Didn’t get<br>an invite?</h2>
     <div class="steps">
       <div class="step rv"><span class="n">1</span><div><h3>Request</h3><p>Fill in the form. It takes about 1 minute.</p></div></div>
@@ -277,6 +359,33 @@
     } catch { showSeats(SEATS_FALLBACK); }
   }
   setTimeout(loadSeats, 600); setInterval(loadSeats, 60000);
+function initSeqOnce(){
+  if (window.__seq) return; window.__seq = 1;
+  // night sequence: the line follows the scroll, down and back up
+  const seq = document.getElementById("seq"); if (!seq) return;
+  const clip = document.getElementById("seqClipRect"), head = document.getElementById("seqHead"), ring = document.getElementById("seqHeadRing");
+  const stages = [...seq.querySelectorAll(".stage")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const set = y => {
+    clip.setAttribute("height", y);
+    head.setAttribute("cy", y); ring.setAttribute("cy", y);
+    const show = y > 2 && y < 798 ? 1 : 0; head.style.opacity = ring.style.opacity = show;
+    stages.forEach((st, i) => st.classList.toggle("lit", y >= i * 200 + 30));
+  };
+  if (reduce) return set(800);
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const r = seq.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height));
+    set(p * 800);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  update();
+}
+initSeqOnce();
 </script>
 </body>
 </html>
