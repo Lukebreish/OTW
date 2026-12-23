@@ -184,7 +184,7 @@
         <div><b id="cd-m">--</b><span>MIN</span></div>
         <div><b id="cd-s">--</b><span>SEC</span></div>
       </div>
-      <div class="seats"><span class="cap" style="font-size:10px;letter-spacing:.24em">Seats left</span><div class="n"><span id="seats-left">50</span><i> / 50</i></div></div>
+      <div class="seats"><span class="cap" style="font-size:10px;letter-spacing:.24em">Seats left</span><div class="n"><span id="seats-left">15</span><i> / 50</i></div></div>
       <div class="meter"><i id="meter"></i></div>
     </div>
 
@@ -306,11 +306,11 @@
 
   <section>
     <div class="bar cap rv" style="margin-bottom:14px"><span>How to get in</span><span>04 / 04</span></div>
-    <h2 class="rv">Didn’t get<br>an invite?</h2>
+    <h2 class="rv"><span class="sl">15</span> seats<br>left.</h2>
     <div class="steps">
-      <div class="step rv"><span class="n">1</span><div><h3>Request</h3><p>Fill in the form. It takes about 1 minute.</p></div></div>
-      <div class="step rv"><span class="n">2</span><div><h3>We read it</h3><p>Every request is read by the crew, one by one.</p></div></div>
-      <div class="step rv"><span class="n">3</span><div><h3>Get the invite</h3><p>If you’re in, we’ll message you. Confirm within 48 hours.</p></div></div>
+      <div class="step rv"><span class="n">1</span><div><h3>Buy a ticket</h3><p>Tap the button. $25 per person, or $80 for a group of four.</p></div></div>
+      <div class="step rv"><span class="n">2</span><div><h3>Pay</h3><p>By Whish or cash. Open bar all night is included.</p></div></div>
+      <div class="step rv"><span class="n">3</span><div><h3>Send the screenshot</h3><p>On WhatsApp. We send back your own ticket with your guest number.</p></div></div>
       <div class="step rv"><span class="n">4</span><div><h3>Follow the pin</h3><p>The location drops on 25.12. Doors at 19:30.</p></div></div>
     </div>
     <p class="chips rv">18+ · 50 seats · Open bar · No door sales</p>
@@ -319,7 +319,7 @@
 
 <footer class="wrap"><span>OFF THE WORLD</span><span>× ATMOS · ALTITUDE</span></footer>
 
-<a class="cta" id="cta" href="/events/altitude/apply/">Request an invite →</a>
+<a class="cta" id="cta" href="/events/altitude/ticket/?c=ALT-GUEST">Buy a ticket · <span class="sl">15</span> left →</a>
 
 <script>
   // reveal on scroll
@@ -333,7 +333,7 @@
   /* ===== Live block =====
      Seats left is set by hand at /events/altitude/seats/ (PIN), not from the sheet. */
   const SEATS_RPC = "/sb/rest/v1/rpc/altitude_seats", SB_KEY = "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q";
-  const SEATS_FALLBACK = 50, CAPACITY = 50;
+  const SEATS_FALLBACK = 15, CAPACITY = 50;
   const DOORS = new Date("2026-12-25T19:30:00+02:00").getTime();
   const pad = n => String(n).padStart(2, "0");
   const set = (id, v) => { const el = document.getElementById(id); if (el.textContent !== v) { el.textContent = v; el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); } };
@@ -348,6 +348,7 @@
   tickClock(); setInterval(tickClock, 1000);
   function showSeats(n){
     n = Math.max(0, Math.min(CAPACITY, n));
+    document.querySelectorAll(".sl").forEach(e => e.textContent = n);
     document.getElementById("seats-left").textContent = n;
     document.getElementById("meter").style.width = ((CAPACITY - n) / CAPACITY * 100) + "%";
     if (n === 0) { document.querySelector(".seats .n i").textContent = " / 50 · full"; }
