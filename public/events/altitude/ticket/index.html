@@ -31,6 +31,7 @@
   .chip{display:inline-block;font-size:10px;letter-spacing:.28em;padding:6px 10px;border:1px solid var(--red);margin-bottom:14px;align-self:flex-start}
   .chip.locked{border-color:var(--dim);color:var(--mid)}
   .chip.ok{background:var(--red);color:var(--bg)}
+  .note{font-size:15px;line-height:1.6;color:var(--ink);margin:0 0 18px}
 
   /* ticket */
   .tw{position:relative}
@@ -153,6 +154,7 @@
     <div class="no"><span class="cap muted">Guest</span><b id="no"></b></div>
   </div>
   <span class="chip" id="chip"></span>
+  <p class="note" id="note" hidden></p>
 
   <div class="tw" id="tw">
     <div class="t" id="t">
@@ -344,6 +346,7 @@ function render(r){
   if (!state){
     app.innerHTML = ""; app.append($("tpl").content.cloneNode(true));
     $("hi").textContent = general ? "Dear guest" : "Hey " + fn;
+    if (r.note) { $("note").textContent = r.note; $("note").hidden = false; }
     if (general) $("no").parentNode.hidden = true;
     else $("no").innerHTML = guest ? "00<i> / 50</i>" : r.no ? String(r.no).padStart(2, "0") + (r.no <= 50 ? "<i> / 50</i>" : "") : "—";
     $("name").textContent = fn;
@@ -375,7 +378,7 @@ function render(r){
   if (paid && was === false) { tw.classList.add("unlocked"); navigator.vibrate && navigator.vibrate(60); }
   const chip = $("chip");
   chip.className = "chip " + (paid ? "ok" : "locked");
-  chip.textContent = paid ? (guest ? "GUEST LIST · YOU'RE IN" : "PAID · YOU'RE IN") : (general ? "INVITE · NOT PAID YET" : "SEAT HELD · NOT PAID YET");
+  chip.textContent = r.note && paid ? "HONORARY GUEST" : paid ? (guest ? "GUEST LIST · YOU'RE IN" : "PAID · YOU'RE IN") : (general ? "INVITE · NOT PAID YET" : "SEAT HELD · NOT PAID YET");
   $("kicker").textContent = paid ? "CONGRATS — YOU’RE IN." : "ALMOST THERE.";
   $("head").textContent = paid ? "One of fifty." : (general ? "You’re invited." : "Your seat is held.");
   $("tk").textContent = general ? "Invite" : [guest ? "Guest 00 / 50" : r.no ? "Guest " + String(r.no).padStart(2, "0") + (r.no <= 50 ? " / 50" : "") : "", r.ticket || ""].filter(Boolean).join(" · ");
