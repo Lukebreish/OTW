@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Check-ins · Altitude</title>
+<meta name="theme-color" content="#0c0a0a">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0c0a0a;--red:#f04a38;--dim:#7a2419;--ink:#efe6e3;--ok:#3ecf6e;--or:#ff8a1f;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--mono);min-height:100svh}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--dim);font-size:11px;letter-spacing:.28em;color:var(--red);text-transform:uppercase;position:sticky;top:0;background:var(--bg)}
+  main{padding:18px;max-width:640px;margin:0 auto}
+  .big{display:flex;align-items:baseline;gap:10px;margin:6px 0 4px}
+  .big b{font-size:56px;font-weight:500;color:var(--ok);line-height:1}
+  .big span{font-size:14px;letter-spacing:.14em;color:#9a6a62}
+  .bar{height:4px;background:#2a0d0a;margin:10px 0 18px}.bar i{display:block;height:100%;background:var(--ok)}
+  input{width:100%;background:transparent;border:1px solid var(--dim);color:var(--ink);font:15px var(--mono);padding:12px;letter-spacing:.08em;outline:none;border-radius:0}
+  input:focus{border-color:var(--red)}
+  h2{font-size:11px;font-weight:500;letter-spacing:.28em;color:var(--red);margin:22px 0 8px;text-transform:uppercase}
+  ul{list-style:none}
+  li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #261412;font-size:14px}
+  li .t{font-size:13px;color:var(--ok);letter-spacing:.08em;white-space:nowrap}
+  li.no .t{color:#5f3a34}
+  .tag{font-size:9px;letter-spacing:.16em;padding:2px 6px;margin-left:8px;vertical-align:middle}
+  .tag.bs{background:var(--or);color:#060505}.tag.gl{border:1px solid #5f3a34;color:#9a6a62}
+  .pin{max-width:340px;margin:16vh auto 0;display:flex;flex-direction:column;gap:14px;text-align:center}
+  .pin h1{font-size:20px;font-weight:500;color:var(--red);letter-spacing:.14em}
+  .pin input{text-align:center;font-size:26px;letter-spacing:.5em}
+  .btn{padding:16px;font:500 14px var(--mono);letter-spacing:.2em;text-transform:uppercase;border:0;background:var(--red);color:var(--bg);cursor:pointer}
+  .err{color:var(--red);font-size:12px;min-height:16px}
+  .muted{font-size:11px;letter-spacing:.12em;color:#9a6a62}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<header><span>Altitude · Check-ins</span><span id="upd" class="muted"></span></header>
+<section class="pin hidden" id="pinBox">
+  <h1>BACK OFFICE</h1>
+  <form id="pinForm" class="pin" style="margin:0"><input id="pin" inputmode="numeric" maxlength="8" placeholder="••••••"><button class="btn">Unlock</button></form>
+  <p class="err" id="pinErr"></p>
+</section>
+<main class="hidden" id="app">
+  <div class="big"><b id="nIn">0</b><span id="nOf">/ 0 IN</span></div>
+  <div class="bar"><i id="bar" style="width:0"></i></div>
+  <input id="q" placeholder="Search a name" autocomplete="off">
+  <h2 id="hIn">Checked in</h2><ul id="in"></ul>
+  <h2 id="hOut">Not here yet</h2><ul id="out"></ul>
+  <p class="muted" style="margin:26px 0 10px">Refreshes every 15 s · <a href="#" id="lock" style="color:#9a6a62">Lock</a></p>
+</main>
+<script>
+const SB = "/sb", KEY = "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q", $ = id => document.getElementById(id);
+const st = { get(){ try { return localStorage.getItem("altitude_admin") || ""; } catch { return ""; } }, set(v){ try { localStorage.setItem("altitude_admin", v); } catch {} }, clear(){ try { localStorage.removeItem("altitude_admin"); } catch {} } };
+let PIN = st.get(), DATA = [];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tm = iso => new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Beirut" });
+function showPin(m){ $("app").classList.add("hidden"); $("pinBox").classList.remove("hidden"); $("pinErr").textContent = m || ""; $("pin").value = ""; }
+function row(g){ const tags = (g.backstage ? '<span class="tag bs">BACKSTAGE</span>' : "") + (g.ticket === "Guest list" ? '<span class="tag gl">GUEST LIST</span>' : "");
+  return `<li class="${g.at ? "" : "no"}"><span>${esc(g.name)}${tags}</span><span class="t">${g.at ? tm(g.at) : "—"}</span></li>`; }
+function draw(){ const q = $("q").value.trim().toLowerCase(), f = DATA.filter(g => !q || String(g.name).toLowerCase().includes(q));
+  const i = f.filter(g => g.at), o = f.filter(g => !g.at), all = DATA.filter(g => g.at).length;
+  $("nIn").textContent = all; $("nOf").textContent = "/ " + DATA.length + " IN"; $("bar").style.width = (DATA.length ? all / DATA.length * 100 : 0) + "%";
+  $("hIn").textContent = "Checked in · " + i.length; $("hOut").textContent = "Not here yet · " + o.length;
+  $("in").innerHTML = i.map(row).join(""); $("out").innerHTML = o.map(row).join(""); }
+async function load(){
+  try { const r = await (await fetch(SB + "/rest/v1/rpc/altitude_checkins", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ p_pin: PIN }) })).json();
+    if (!r.ok) { st.clear(); PIN = ""; return showPin(r.error === "bad_pin" ? "Wrong PIN." : "Error"); }
+    DATA = r.guests || []; $("pinBox").classList.add("hidden"); $("app").classList.remove("hidden"); draw();
+    $("upd").textContent = "Updated " + new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Beirut" });
+  } catch { $("upd").textContent = "No connection"; } }
+$("pinForm").onsubmit = e => { e.preventDefault(); PIN = $("pin").value.trim(); st.set(PIN); load(); };
+$("q").oninput = draw;
+$("lock").onclick = e => { e.preventDefault(); st.clear(); PIN = ""; showPin(); };
+PIN ? load() : showPin(); setInterval(() => PIN && load(), 15000);
+</script>
+</body>
+</html>
