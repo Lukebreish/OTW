@@ -72,7 +72,10 @@ function card(cls, icon, st, nm, sub){
   const c = $("card"); c.className = "card " + cls;
   c.innerHTML = `<div class="icon">${icon}</div><div class="st">${st}</div>${nm ? `<div class="nm">${esc(nm)}</div>` : ""}${sub ? `<div class="sub">${sub}</div>` : ""}`;
 }
-function bs(r){ if (r && r.backstage) $("card").insertAdjacentHTML("beforeend", `<div style="margin-top:14px;padding:12px 10px;border:2px solid #f04a38;background:#f04a38;color:#060505;font-weight:500;letter-spacing:.12em">🎟 GIVE A BACKSTAGE BRACELET</div>`); }
+function bs(r){ if (!r) return; const b = r.backstage;
+  $("card").insertAdjacentHTML("beforeend", b
+    ? `<div style="margin-top:14px;padding:14px 10px;border:2px solid #ff8a1f;background:#ff8a1f;color:#060505;font-weight:500;letter-spacing:.12em">🟠 GIVE AN ORANGE BACKSTAGE BRACELET</div>`
+    : `<div style="margin-top:14px;padding:14px 10px;border:2px solid #efe6e3;background:#060505;color:#efe6e3;font-weight:500;letter-spacing:.12em">⚫ GIVE A BLACK OPEN BAR BRACELET</div>`); }
 function count(r){ if (r && r.total != null) $("count").innerHTML = `<b>${r.in}</b> / ${r.total} in`; }
 function showPin(msg){ $("door").classList.add("hidden"); $("pinBox").classList.remove("hidden"); $("pinErr").textContent = msg || ""; $("pin").value = ""; $("pin").focus(); }
 function showDoor(){ $("pinBox").classList.add("hidden"); $("door").classList.remove("hidden"); }
