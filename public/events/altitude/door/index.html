@@ -72,6 +72,7 @@ function card(cls, icon, st, nm, sub){
   const c = $("card"); c.className = "card " + cls;
   c.innerHTML = `<div class="icon">${icon}</div><div class="st">${st}</div>${nm ? `<div class="nm">${esc(nm)}</div>` : ""}${sub ? `<div class="sub">${sub}</div>` : ""}`;
 }
+function bs(r){ if (r && r.backstage) $("card").insertAdjacentHTML("beforeend", `<div style="margin-top:14px;padding:12px 10px;border:2px solid #f04a38;background:#f04a38;color:#060505;font-weight:500;letter-spacing:.12em">🎟 GIVE A BACKSTAGE BRACELET</div>`); }
 function count(r){ if (r && r.total != null) $("count").innerHTML = `<b>${r.in}</b> / ${r.total} in`; }
 function showPin(msg){ $("door").classList.add("hidden"); $("pinBox").classList.remove("hidden"); $("pinErr").textContent = msg || ""; $("pin").value = ""; $("pin").focus(); }
 function showDoor(){ $("pinBox").classList.add("hidden"); $("door").classList.remove("hidden"); }
@@ -84,7 +85,7 @@ async function check(code){
   try { r = await door(code, false); } catch { return card("bad", "📶", "NO CONNECTION", "", "Try again in a second"); }
   if (r.status === "bad_pin") { store.clear(); PIN = ""; return showPin("Wrong PIN."); }
   count(r);
-  if (r.status === "paid") { card("ok", "✅", "PAID", r.name, esc(r.ticket || "") + " · " + esc(code)); $("checkin").classList.remove("hidden"); }
+  if (r.status === "paid") { card("ok", "✅", "PAID", r.name, esc(r.ticket || "") + " · " + esc(code)); $("checkin").classList.remove("hidden"); bs(r); }
   else if (r.status === "already") card("warn", "⚠️", "ALREADY IN", r.name, "Checked in at " + time(r.at) + " · check their ID");
   else if (r.status === "void") card("bad", "❌", "CANCELLED", r.name, "This ticket was cancelled");
   else if (r.status === "unpaid") card("bad", "💳", "NOT PAID", r.name, "Please contact Luke or Köalis");
@@ -95,7 +96,7 @@ $("checkin").onclick = async () => {
   let r;
   try { r = await door(CODE, true); } catch { $("checkin").classList.remove("hidden"); return; }
   count(r);
-  if (r.status === "checked_in") card("go", "🎉", "IN — ENJOY", r.name, "Checked in");
+  if (r.status === "checked_in") { card("go", "🎉", "IN — ENJOY", r.name, "Checked in"); bs(r); }
   else if (r.status === "already") card("warn", "⚠️", "ALREADY IN", r.name, "Checked in at " + time(r.at));
   else check(CODE);
 };
