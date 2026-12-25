@@ -351,7 +351,11 @@
     document.querySelectorAll(".sl").forEach(e => e.textContent = n);
     document.getElementById("seats-left").textContent = n;
     document.getElementById("meter").style.width = ((CAPACITY - n) / CAPACITY * 100) + "%";
-    if (n === 0) { document.querySelector(".seats .n i").textContent = " / 50 · full"; }
+    if (n === 0) {
+      document.querySelector(".seats .n i").textContent = " / 50 · full";
+      const h = document.querySelector("h2 .sl"); if (h) h.parentElement.innerHTML = "Sold<br>out.";
+      const c = document.getElementById("cta"); c.href = "https://wa.me/32479366426?text=" + encodeURIComponent("Hi! Altitude waitlist please"); c.textContent = "Sold out · join the waitlist on WhatsApp →";
+    }
   }
   async function loadSeats(){
     try {
