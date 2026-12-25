@@ -87,7 +87,7 @@ async function check(code){
   if (r.status === "paid") { card("ok", "✅", "PAID", r.name, esc(r.ticket || "") + " · " + esc(code)); $("checkin").classList.remove("hidden"); }
   else if (r.status === "already") card("warn", "⚠️", "ALREADY IN", r.name, "Checked in at " + time(r.at) + " · check their ID");
   else if (r.status === "void") card("bad", "❌", "CANCELLED", r.name, "This ticket was cancelled");
-  else if (r.status === "unpaid") card("bad", "💳", "NOT PAID", r.name, "Seat held but not paid · collect payment, tick Paid in the sheet, then rescan");
+  else if (r.status === "unpaid") card("bad", "💳", "NOT PAID", r.name, "Please contact Luke or Köalis");
   else card("bad", "❌", "NOT FOUND", "", "No ticket with code " + esc(code));
 }
 $("checkin").onclick = async () => {
