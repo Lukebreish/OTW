@@ -82,7 +82,7 @@ function showDoor(){ $("pinBox").classList.add("hidden"); $("door").classList.re
 
 async function check(code){
   if (!code) return;
-  CODE = code; $("checkin").classList.add("hidden");
+  CODE = code; $("checkin").classList.add("hidden"); $("checkin").textContent = "Let them in ✓";
   card("", "⏳", "CHECKING…", "", esc(code));
   let r;
   try { r = await door(code, false); } catch { return card("bad", "📶", "NO CONNECTION", "", "Try again in a second"); }
@@ -91,6 +91,7 @@ async function check(code){
   if (r.status === "paid") { card("ok", "✅", "PAID", r.name, esc(r.ticket || "") + " · " + esc(code)); $("checkin").classList.remove("hidden"); bs(r); }
   else if (r.status === "already") card("warn", "⚠️", "ALREADY IN", r.name, "Checked in at " + time(r.at) + " · check their ID");
   else if (r.status === "void") card("bad", "❌", "CANCELLED", r.name, "This ticket was cancelled");
+  else if (r.status === "unpaid" && r.door_note) { card("warn", "💵", "PAY AT THE DOOR", r.name, esc(r.door_note)); $("checkin").textContent = "Cash received · let them in ✓"; $("checkin").classList.remove("hidden"); }
   else if (r.status === "unpaid") card("bad", "💳", "NOT PAID", r.name, "Please contact Luke or Köalis");
   else card("bad", "❌", "NOT FOUND", "", "No ticket with code " + esc(code));
 }
@@ -99,7 +100,7 @@ $("checkin").onclick = async () => {
   let r;
   try { r = await door(CODE, true); } catch { $("checkin").classList.remove("hidden"); return; }
   count(r);
-  if (r.status === "checked_in") { card("go", "🎉", "IN — ENJOY", r.name, "Checked in"); bs(r); }
+  if (r.status === "checked_in") { card("go", "🎉", "IN — ENJOY", r.name, r.cash ? "Paid cash at the door · checked in" : "Checked in"); bs(r); }
   else if (r.status === "already") card("warn", "⚠️", "ALREADY IN", r.name, "Checked in at " + time(r.at));
   else check(CODE);
 };
