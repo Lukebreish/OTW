@@ -335,6 +335,7 @@
   const SEATS_RPC = "/sb/rest/v1/rpc/altitude_seats", SB_KEY = "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q";
   const SEATS_FALLBACK = 15, CAPACITY = 50;
   const DOORS = new Date("2026-12-25T19:30:00+02:00").getTime();
+  const ENDED = Date.now() > new Date("2026-12-26T06:00:00+02:00").getTime();
   const pad = n => String(n).padStart(2, "0");
   const set = (id, v) => { const el = document.getElementById(id); if (el.textContent !== v) { el.textContent = v; el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); } };
   function tickClock(){
@@ -345,7 +346,7 @@
     set("cd-d", pad(d)); set("cd-h", pad(h)); set("cd-m", pad(m)); set("cd-s", pad(s));
     if (DOORS <= Date.now()) document.querySelector(".live .top span").innerHTML = '<span class="dot"></span>Doors are open';
   }
-  tickClock(); setInterval(tickClock, 1000);
+  if (!ENDED) { tickClock(); setInterval(tickClock, 1000); }
   function showSeats(n){
     n = Math.max(0, Math.min(CAPACITY, n));
     document.querySelectorAll(".sl").forEach(e => e.textContent = n);
@@ -364,7 +365,24 @@
       showSeats(typeof n === "number" ? n : SEATS_FALLBACK);
     } catch { showSeats(SEATS_FALLBACK); }
   }
-  setTimeout(loadSeats, 600); setInterval(loadSeats, 60000);
+  if (!ENDED) { setTimeout(loadSeats, 600); setInterval(loadSeats, 60000); }
+  if (ENDED) {
+    const WA_NEXT = "https://wa.me/32479366426?text=" + encodeURIComponent("Hi! Put me on the list for the next Off The World night");
+    document.querySelector(".live").innerHTML =
+      '<div class="top"><span>Altitude · 25.12.2026</span><span>Ended</span></div>' +
+      '<p style="margin:18px 0 6px;font-size:30px;font-weight:500;letter-spacing:.08em;color:var(--ink,#efe6e3);line-height:1.15">That was the night.</p>' +
+      '<p style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.8">Thank you for coming up.</p>';
+    const bar = [...document.querySelectorAll("header .bar span")].find(e => /seats/i.test(e.textContent)); if (bar) bar.textContent = "Sold out · Thank you";
+    const sub = [...document.querySelectorAll("p.sub")].find(e => /location/i.test(e.textContent)); if (sub) sub.textContent = "Location stays between the fifty.";
+    const sec = [...document.querySelectorAll("main section")].pop();
+    sec.innerHTML = '<div class="bar cap rv in" style="margin-bottom:14px"><span>What\'s next</span><span>04 / 04</span></div>' +
+      '<h2 class="rv in">Thank<br>you.</h2>' +
+      '<div class="steps">' +
+      '<div class="step rv in"><span class="n">1</span><div><h3>Photos &amp; aftermovie</h3><p>Coming soon. Keep an eye on our stories.</p></div></div>' +
+      '<div class="step rv in"><span class="n">2</span><div><h3>The next one</h3><p>Same idea, new altitude. Get on the list and hear about it first.</p></div></div>' +
+      '</div><p class="chips rv in">Off The World × Atmos · Powered by JBL</p>';
+    const c = document.getElementById("cta"); c.href = WA_NEXT; c.textContent = "Be first for the next one →";
+  }
 function initSeqOnce(){
   if (window.__seq) return; window.__seq = 1;
   // night sequence: the line follows the scroll, down and back up

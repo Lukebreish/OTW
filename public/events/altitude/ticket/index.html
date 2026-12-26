@@ -408,10 +408,36 @@ function render(r){
   }
 }
 
+
+const ENDED = Date.now() > new Date("2026-12-26T06:00:00+02:00").getTime();
+function keepsake(r){
+  clearInterval(timer);
+  const paid = r && r.valid && r.paid && !/^dear\b/i.test(String(r.name||"").trim());
+  const fn = r && r.name ? first(r.name) : "";
+  const guest = r && r.ticket === "Guest list";
+  const no = paid ? (guest ? "00" : (r.no ? String(r.no).padStart(2, "0") : "")) : "";
+  const next = "https://wa.me/32479366426?text=" + encodeURIComponent("Hi! Put me on the list for the next Off The World night");
+  const E = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.title = (fn ? fn + " · " : "") + "Altitude";
+  app.innerHTML = `
+  <div style="max-width:440px;margin:0 auto;text-align:center">
+    <p class="cap muted" style="letter-spacing:.24em;font-size:11px">Altitude · 25.12.2026</p>
+    <div style="border:1px solid var(--red);margin:22px 0;padding:34px 22px 30px">
+      <p class="cap" style="letter-spacing:.24em;font-size:11px">Off The World × Atmos</p>
+      <p style="margin:26px 0 6px;font-size:30px;font-weight:500;color:var(--ink);letter-spacing:.06em;line-height:1.15">${paid ? "You were there." : "Altitude has ended."}</p>
+      ${paid ? `<p style="font-size:20px;color:var(--ink);margin:18px 0 4px">${E(fn)}</p>${no ? `<p class="cap muted" style="letter-spacing:.2em;font-size:11px">Guest ${no}</p>` : ""}` : ""}
+      <p style="margin-top:24px;color:var(--mid);font-size:13px;line-height:1.6">${paid ? "Thank you for coming up. Photos and the aftermovie are coming soon." : "Thanks for your interest. The next one is already in the works."}</p>
+    </div>
+    <a class="btn" href="${next}" target="_blank" rel="noopener" style="display:block">Be first for the next one →</a>
+    <p class="cap muted" style="margin-top:22px;letter-spacing:.2em;font-size:10px">Off The World × Atmos · Powered by JBL</p>
+  </div>`;
+}
+
 async function load(){
   if (!code) return fail("No invite here.", "Open the link we sent you on WhatsApp.");
   let r;
   try { r = await fetchTicket(); } catch (e) { return fail("No signal?", "We couldn’t load your invite. Check your connection and try again."); }
+  if (ENDED) return keepsake(r);
   if (!r || !r.valid) return fail("This link isn’t active.", "Message Luke or Köalis on WhatsApp and we’ll sort it.");
   render(r);
   initSeqOnce();

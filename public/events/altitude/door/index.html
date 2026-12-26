@@ -57,6 +57,14 @@
 </main>
 
 <script>
+if (Date.now() > new Date("2026-12-26T06:00:00+02:00").getTime()) {
+  document.addEventListener("DOMContentLoaded", () => {
+    document.body.innerHTML = '<header style="padding:16px 18px;border-bottom:1px solid #7a2419;font:500 11px \'IBM Plex Mono\',monospace;letter-spacing:.28em;color:#f04a38;text-transform:uppercase">Altitude · Door</header>' +
+      '<div style="max-width:340px;margin:22vh auto 0;text-align:center;font-family:\'IBM Plex Mono\',monospace"><h1 style="font-size:22px;font-weight:500;color:#f04a38;letter-spacing:.14em">EVENT ENDED</h1>' +
+      '<p style="margin-top:14px;color:#9a6a62;font-size:13px;line-height:1.6">Altitude · 25.12.2026 is over.<br>Door check-in is closed. Thank you, crew.</p></div>';
+  });
+}
+
 const SB = "/sb", KEY = "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q";
 const $ = id => document.getElementById(id);
 const store = { get(){ try { return localStorage.getItem("altitude_pin") || ""; } catch { return ""; } }, set(v){ try { localStorage.setItem("altitude_pin", v); } catch {} }, clear(){ try { localStorage.removeItem("altitude_pin"); } catch {} } };
