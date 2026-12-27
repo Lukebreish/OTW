@@ -416,7 +416,7 @@ function keepsake(r){
   const fn = r && r.name ? first(r.name) : "";
   const guest = r && r.ticket === "Guest list";
   const no = paid ? (guest ? "00" : (r.no ? String(r.no).padStart(2, "0") : "")) : "";
-  const next = "https://wa.me/32479366426?text=" + encodeURIComponent("Hi! Put me on the list for the next Off The World night");
+  const next = "/events/next/?from=ticket";
   const E = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.title = (fn ? fn + " · " : "") + "Altitude";
   app.innerHTML = `
@@ -428,7 +428,7 @@ function keepsake(r){
       ${paid ? `<p style="font-size:20px;color:var(--ink);margin:18px 0 4px">${E(fn)}</p>${no ? `<p class="cap muted" style="letter-spacing:.2em;font-size:11px">Guest ${no}</p>` : ""}` : ""}
       <p style="margin-top:24px;color:var(--mid);font-size:13px;line-height:1.6">${paid ? "Thank you for coming up. Photos and the aftermovie are coming soon." : "Thanks for your interest. The next one is already in the works."}</p>
     </div>
-    <a class="btn" href="${next}" target="_blank" rel="noopener" style="display:block">Be first for the next one →</a>
+    <a class="btn" href="${next}" style="display:block">Be first for the next one →</a>
     <p class="cap muted" style="margin-top:22px;letter-spacing:.2em;font-size:10px">Off The World × Atmos · Powered by JBL</p>
   </div>`;
 }

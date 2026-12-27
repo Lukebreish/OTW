@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The next one · Off The World</title>
+<meta name="description" content="Off The World × Atmos. Get on the list for the next night.">
+<meta property="og:title" content="The next one · Off The World">
+<meta property="og:description" content="Get on the list and hear about the next night first.">
+<meta property="og:image" content="https://offtheworld.be/events/altitude/og.jpg">
+<meta name="theme-color" content="#060505">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#060505;--red:#f04a38;--dim:#7a2419;--mid:#a65a50;--ink:#efe6e3;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--red);font-family:var(--mono);min-height:100svh;padding:28px 18px 60px}
+  .wrap{max-width:440px;margin:0 auto}
+  .cap{font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+  .muted{color:var(--mid)}
+  .bar{display:flex;justify-content:space-between;border-bottom:1px solid var(--dim);padding-bottom:12px}
+  h1{font-size:38px;font-weight:500;color:var(--ink);letter-spacing:.04em;line-height:1.05;margin:46px 0 14px}
+  .lead{color:var(--mid);font-size:14px;line-height:1.6;margin-bottom:30px}
+  label{display:block;margin:20px 0 8px}
+  input,select,textarea{width:100%;background:transparent;border:1px solid var(--dim);color:var(--ink);font:15px var(--mono);padding:13px 12px;border-radius:0;outline:none;-webkit-appearance:none;appearance:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--red)}
+  textarea{min-height:80px;resize:vertical}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--red) 50%),linear-gradient(135deg,var(--red) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+  option{background:#0d0b0c}
+  .opt{color:var(--mid);letter-spacing:.1em;text-transform:none;font-size:11px}
+  .btn{display:block;width:100%;margin-top:30px;padding:17px;border:0;background:var(--red);color:var(--bg);font:500 14px var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+  .btn:disabled{opacity:.5}
+  .err{color:var(--red);font-size:12px;min-height:18px;margin-top:12px}
+  .small{color:var(--mid);font-size:11px;line-height:1.6;margin-top:16px}
+  .done{display:none;text-align:center;border:1px solid var(--red);padding:40px 22px;margin-top:46px}
+  .done h2{font-size:28px;font-weight:500;color:var(--ink);letter-spacing:.06em;margin:18px 0 12px}
+  .done p{color:var(--mid);font-size:13px;line-height:1.6}
+  footer{margin-top:50px;text-align:center}
+  .hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar cap"><span>Off The World × Atmos</span><span class="muted">Next</span></div>
+
+  <form id="f" novalidate>
+    <h1>The next<br>one.</h1>
+    <p class="lead">Altitude sold out. Get on the list and you’ll hear about the next night before anyone else.</p>
+
+    <label class="cap" for="name">Name</label>
+    <input id="name" autocomplete="name" maxlength="80" required>
+
+    <label class="cap" for="wa">WhatsApp number</label>
+    <input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="+961 …" maxlength="24" required>
+
+    <label class="cap" for="ig">Instagram <span class="opt">· optional</span></label>
+    <input id="ig" autocapitalize="off" autocorrect="off" placeholder="@" maxlength="60">
+
+    <label class="cap" for="plus">Bringing anyone?</label>
+    <select id="plus">
+      <option value="0">Just me</option><option value="1">+1</option><option value="2">+2</option><option value="3">+3 (a group of four)</option><option value="4">+4 or more</option>
+    </select>
+
+    <label class="cap" for="note">Anything else <span class="opt">· optional</span></label>
+    <textarea id="note" maxlength="300"></textarea>
+
+    <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" id="go">Put me on the list →</button>
+    <p class="err" id="err"></p>
+    <p class="small">We only use your number to tell you about Off The World nights. No spam.</p>
+  </form>
+
+  <div class="done" id="done">
+    <p class="cap">You’re on the list</p>
+    <h2 id="thx">See you up there.</h2>
+    <p>We’ll message you on WhatsApp when the next night is announced.</p>
+  </div>
+
+  <footer class="cap muted">Off The World × Atmos · Powered by JBL</footer>
+</div>
+<script>
+const KEY = "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q", $ = id => document.getElementById(id);
+const src = (new URLSearchParams(location.search).get("from") || "direct").slice(0, 40);
+$("f").onsubmit = async e => {
+  e.preventDefault(); $("err").textContent = "";
+  if ($("hp").value) return;
+  const name = $("name").value.trim(), wa = $("wa").value.trim();
+  if (name.length < 2) return $("err").textContent = "Add your name.";
+  if (wa.replace(/\D/g, "").length < 7) return $("err").textContent = "Add a WhatsApp number we can reach.";
+  $("go").disabled = true; $("go").textContent = "Sending…";
+  try {
+    const r = await (await fetch("/sb/rest/v1/rpc/otw_join_list", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_name: name, p_whatsapp: wa, p_instagram: $("ig").value, p_plus: +$("plus").value, p_note: $("note").value, p_source: src }) })).json();
+    if (!r.ok) throw new Error(r.error || "x");
+    $("f").style.display = "none"; $("thx").textContent = "See you up there, " + name.split(/\s+/)[0] + "."; $("done").style.display = "block"; scrollTo(0, 0);
+  } catch (err) {
+    $("go").disabled = false; $("go").textContent = "Put me on the list →";
+    $("err").textContent = "That didn’t go through. Check your connection and try again.";
+  }
+};
+</script>
+</body>
+</html>

@@ -367,7 +367,7 @@
   }
   if (!ENDED) { setTimeout(loadSeats, 600); setInterval(loadSeats, 60000); }
   if (ENDED) {
-    const WA_NEXT = "https://wa.me/32479366426?text=" + encodeURIComponent("Hi! Put me on the list for the next Off The World night");
+    const WA_NEXT = "/events/next/?from=altitude";
     document.querySelector(".live").innerHTML =
       '<div class="top"><span>Altitude · 25.12.2026</span><span>Ended</span></div>' +
       '<p style="margin:18px 0 6px;font-size:30px;font-weight:500;letter-spacing:.08em;color:var(--ink,#efe6e3);line-height:1.15">That was the night.</p>' +
