@@ -416,7 +416,7 @@ function keepsake(r){
   const fn = r && r.name ? first(r.name) : "";
   const guest = r && r.ticket === "Guest list";
   const no = paid ? (guest ? "00" : (r.no ? String(r.no).padStart(2, "0") : "")) : "";
-  const next = "/events/next/?from=ticket";
+  const next = "/next/lb?from=ticket";
   const E = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.title = (fn ? fn + " · " : "") + "Altitude";
   app.innerHTML = `
