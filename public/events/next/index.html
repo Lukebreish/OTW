@@ -36,15 +36,22 @@
   .done p{color:var(--mid);font-size:13px;line-height:1.6}
   footer{margin-top:50px;text-align:center}
   .hp{position:absolute;left:-9999px}
+  .logos{display:flex;align-items:center;justify-content:center;gap:22px;margin:40px 0 0}
+  .logos img{height:44px;width:auto;display:block}
+  .logos span{color:var(--mid);font-size:14px}
+  .flogos{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
+  .flogos img{height:26px;width:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="bar cap"><span>Off The World × Atmos</span><span class="muted">Next</span></div>
 
+  <div class="logos"><img src="/events/altitude/logo-otw.png" alt="Off The World"><span>×</span><img src="/events/altitude/logo-atmos.png" alt="Atmos"></div>
+
   <form id="f" novalidate>
-    <h1>The next<br>one.</h1>
-    <p class="lead">Altitude sold out. Get on the list and you’ll hear about the next night before anyone else.</p>
+    <h1 style="margin-top:34px">The next<br>one.</h1>
+    <p class="lead">Altitude by Off The World × Atmos sold out. Get on the list and you’ll hear about the next night before anyone else.</p>
 
     <label class="cap" for="name">Name</label>
     <input id="name" autocomplete="name" maxlength="80" required>
@@ -75,7 +82,7 @@
     <p>We’ll message you on WhatsApp when the next night is announced.</p>
   </div>
 
-  <footer class="cap muted">Off The World × Atmos · Powered by JBL</footer>
+  <footer class="cap muted"><div class="flogos"><img src="/events/altitude/logo-otw.png" alt="Off The World"><span>×</span><img src="/events/altitude/logo-atmos.png" alt="Atmos"></div>Powered by JBL</footer>
 </div>
 <script>
 const KEY = "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q", $ = id => document.getElementById(id);
