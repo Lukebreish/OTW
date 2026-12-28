@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The next one · Off The World</title>
+<title>The next one · Off The World × Atmos · Lebanon</title>
 <meta name="description" content="Off The World × Atmos. Get on the list for the next night.">
 <meta property="og:title" content="The next one · Off The World">
 <meta property="og:description" content="Get on the list and hear about the next night first.">
@@ -37,21 +37,21 @@
   footer{margin-top:50px;text-align:center}
   .hp{position:absolute;left:-9999px}
   .logos{display:flex;align-items:center;justify-content:center;gap:22px;margin:40px 0 0}
-  .logos img{height:44px;width:auto;display:block;mix-blend-mode:lighten}
+  .logos img{height:44px;width:auto;display:block}
   .logos span{color:var(--mid);font-size:14px}
   .flogos{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:14px}
-  .flogos img{height:26px;width:auto;mix-blend-mode:lighten}
+  .flogos img{height:26px;width:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="bar cap"><span>Off The World × Atmos</span><span class="muted">Next</span></div>
+  <div class="bar cap"><span>Off The World × Atmos</span><span class="muted">Lebanon</span></div>
 
-  <div class="logos"><img src="/events/altitude/logo-otw.png" alt="Off The World"><span>×</span><img src="/events/altitude/logo-atmos.png" alt="Atmos"></div>
+  <div class="logos"><img src="/events/next/otw.png" alt="Off The World"><span>×</span><img src="/events/next/atmos.png" alt="Atmos"></div>
 
   <form id="f" novalidate>
     <h1 style="margin-top:34px">The next<br>one.</h1>
-    <p class="lead">Altitude by Off The World × Atmos sold out. Get on the list and you’ll hear about the next night before anyone else.</p>
+    <p class="lead">Nights in Lebanon by Off The World × Atmos. Get on the list and you’ll hear about the next one before anyone else.</p>
 
     <label class="cap" for="name">Name</label>
     <input id="name" autocomplete="name" maxlength="80" required>
@@ -82,7 +82,7 @@
     <p>We’ll message you on WhatsApp when the next night is announced.</p>
   </div>
 
-  <footer class="cap muted"><div class="flogos"><img src="/events/altitude/logo-otw.png" alt="Off The World"><span>×</span><img src="/events/altitude/logo-atmos.png" alt="Atmos"></div>Powered by JBL</footer>
+  <footer class="cap muted"><div class="flogos"><img src="/events/next/otw.png" alt="Off The World"><span>×</span><img src="/events/next/atmos.png" alt="Atmos"></div>Lebanon</footer>
 </div>
 <script>
 const KEY = "sb_publishable_6QY25yrN5wr1qIDo6k8Kpg_Pynr3o_q", $ = id => document.getElementById(id);
@@ -96,7 +96,7 @@ $("f").onsubmit = async e => {
   $("go").disabled = true; $("go").textContent = "Sending…";
   try {
     const r = await (await fetch("/sb/rest/v1/rpc/otw_join_list", { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ p_name: name, p_whatsapp: wa, p_instagram: $("ig").value, p_plus: +$("plus").value, p_note: $("note").value, p_source: src }) })).json();
+      body: JSON.stringify({ p_name: name, p_whatsapp: wa, p_instagram: $("ig").value, p_plus: +$("plus").value, p_note: $("note").value, p_source: src, p_region: "LB" }) })).json();
     if (!r.ok) throw new Error(r.error || "x");
     $("f").style.display = "none"; $("thx").textContent = "See you up there, " + name.split(/\s+/)[0] + "."; $("done").style.display = "block"; scrollTo(0, 0);
   } catch (err) {

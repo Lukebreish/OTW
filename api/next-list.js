@@ -8,7 +8,7 @@ export default async function handler(req, res) {
     const r = await fetch(SB, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify({ k }) });
     const rows = await r.json();
     if (!Array.isArray(rows)) { res.status(403).setHeader("Content-Type", "text/plain"); return res.send("no access"); }
-    const head = ["Signed up", "Name", "WhatsApp", "Instagram", "Bringing", "Note", "From"];
+    const head = ["Signed up", "Region", "Name", "WhatsApp", "Instagram", "Bringing", "Note", "From"];
     const csv = [head, ...rows].map(r => r.map(cell).join(",")).join("\n");
     res.setHeader("Content-Type", "text/csv; charset=utf-8");
     res.setHeader("Cache-Control", "no-store");
